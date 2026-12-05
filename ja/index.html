@@ -170,16 +170,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 
 .hd{flex-wrap:wrap;row-gap:8px}#nav button,.hub,.jnav a{white-space:nowrap}.mut a{color:var(--acc)}.jnav{margin-left:10px}.jnav a{padding:6px 10px;color:var(--mut);text-decoration:none;font-weight:800;border-radius:999px}.jnav a.on{background:var(--acc);color:#10201c}
 </style>
+<link rel="stylesheet" href="../assets/cosmos.css">
 </head>
 <body>
 <div class="bgfx"><i></i><i></i><i></i></div><div class="vign"></div>
 <header><div class="hd">
- <a class="hub" href="../" title="Về LingoForge">← LingoForge</a><div class="brand"><b>Japan<i>Forge</i>.</b><small>JLPT · N5–N1 · 8334 語</small></div>
+ <a class="hub" href="../index.html" title="Về LingoForge">← LingoForge</a><div class="brand"><b>Japan<i>Forge</i>.</b><small>JLPT · N5–N1 · 8334 語</small></div>
  <nav id="nav">
   <button data-v="home">Trang chủ</button><button data-v="path">Lộ trình</button>
   <button data-v="review">Ôn tập</button><button data-v="test">Luyện thi</button><button data-v="hist">Lịch sử</button>
  </nav>
- <div class="tools"><div class="pill jnav"><a href="kana.html" data-m="kana">かな</a><a href="kanji.html" data-m="kanji">漢字</a><a href="./" data-m="vocab" class="on">語彙</a></div>
+ <div class="tools"><div class="pill jnav"><a href="kana.html" data-m="kana">かな</a><a href="kanji.html" data-m="kanji">漢字</a><a href="index.html" data-m="vocab" class="on">語彙</a></div>
   <div class="pill" id="fsz"><button data-f="0.9">S</button><button data-f="1" class="on">M</button><button data-f="1.12">L</button></div>
   <div class="pill"><button id="sndBtn" title="Âm thanh">🔊</button><button id="themeBtn" title="Sáng/tối">☾</button></div>
  </div>
@@ -535,5 +536,11 @@ V.hist=()=>{const avg=hist.length?(hist.reduce((a,b)=>a+b.sc,0)/hist.length).toF
 go('home');
 
 </script>
+<script src="../assets/cosmos.js"></script>
+<script src="../assets/deepspace.js"></script>
+<script src="../assets/heroes.js"></script>
+<script src="../assets/anime.js"></script>
+<script src="../assets/director.js"></script>
+<script src="../assets/practice.js"></script>
 </body>
 </html>

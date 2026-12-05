@@ -1,0 +1,146 @@
+/* =====================================================================
+   LingoForge · COSMOS theme v3 – nền thiên văn + skin "phi thuyền"
+   Chỉ ghi đè biến & màu của UI cũ – không đổi logic.
+   ===================================================================== */
+:root{
+  --bg:#05061a;--bg2:#0a0f2c;--card:#0f1538c4;--card2:#151d4a;--line:#2a3576;
+  --txt:#eef0ff;--mut:#a3abd8;--acc:#6ee7ff;--acc2:#4054e0;--red:#ff6b9a;--red2:#3a1233;--yel:#ffd166;
+  --glow:0 0 0 1px #6ee7ff22,0 18px 60px -22px #6ee7ff66;
+}
+html{background:#05061a}
+body{background:transparent!important;color:var(--txt)}
+.bgfx{display:none!important}
+#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;display:block}
+.cosmos-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1200px 700px at 50% 120%,#05061a00,#05061a44 60%,#05061a88)}
+
+header{background:linear-gradient(180deg,#070a24ee,#070a24bb)!important;border-bottom:1px solid #2a357699!important;box-shadow:0 10px 40px -20px #6ee7ff55}
+.brand b i{color:var(--yel)!important;text-shadow:0 0 14px #ffd16699}
+nav button.on{border-color:var(--acc)!important;text-shadow:0 0 12px #6ee7ff88}
+.pill button.on,.jnav a.on{background:linear-gradient(135deg,var(--acc2),#7b5cff)!important;color:#fff!important}
+.box,.card,.lesson{background:var(--card)!important;border:1px solid #2f3b80aa!important;backdrop-filter:blur(8px) saturate(130%);-webkit-backdrop-filter:blur(8px) saturate(130%)}
+.card{box-shadow:0 30px 80px -40px #000,inset 0 1px 0 #ffffff10}
+.box:hover,.lesson:hover{box-shadow:var(--glow)}
+.hero{background:linear-gradient(90deg,#fff,#6ee7ff,#b39dff,#ffd166,#ff6b9a,#fff)!important;background-size:300%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.lvtag{background:linear-gradient(135deg,#4054e0,#7b5cff)!important;box-shadow:0 0 22px -6px #7b5cff}
+.bar{background:#0a0f2c!important}
+.bar i{background:linear-gradient(90deg,#6ee7ff,#b39dff,#ffd166)!important;box-shadow:0 0 12px #6ee7ff99}
+.btn.pri{background:linear-gradient(135deg,#6ee7ff,#8fa2ff)!important;color:#06102a!important;border-color:transparent!important}
+.btn.pri:hover{box-shadow:0 0 30px -4px #6ee7ff!important}
+.btn.dan{background:#3a1233!important;color:#ff8fb3!important;border-color:#6a2453!important}
+.g2{background:linear-gradient(135deg,#6ee7ff,#8fa2ff)!important;color:#06102a!important}
+.g1{background:#3a1233!important;color:#ff8fb3!important}
+.usage{background:#14205a!important}
+.opt.sel,.opt.right,.tokens.ans .tok{background:#14205a!important}
+.ex{background:#141c4c!important;color:var(--txt)!important;border:1px solid #2f3b80}
+.ex small{color:var(--mut)!important}.ex .n{background:#4054e0!important}
+.ex mark,.opt mark{background:#6ee7ff44!important}
+.typer input{background:#080c26!important;border-color:#3b4aa8!important}
+.play{background:radial-gradient(circle at 35% 30%,#fff,#6ee7ff 40%,#4054e0)!important;color:#06102a!important}
+.toast{text-shadow:0 0 30px #6ee7ff,0 4px 30px #000!important}
+.vign{box-shadow:inset 0 0 160px 40px #ff6b9a!important}
+.cfg button.on{background:linear-gradient(135deg,#6ee7ff,#8fa2ff)!important;color:#06102a!important}
+
+/* ---------- hành tinh (ảnh dựng bởi cosmos.js) ---------- */
+.planet{width:60px;height:60px;flex:none;object-fit:contain;filter:drop-shadow(0 0 14px #6ee7ff33);animation:float 6s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
+.lvcard:hover .planet{animation:float 6s ease-in-out infinite,pspin 1.2s ease-out}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes pspin{from{transform:rotate(-14deg) scale(1.12)}to{transform:none}}
+.lvcard{display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;transition:transform .2s}
+.lvcard .ph{display:flex;align-items:center;gap:14px}
+.lvcard .pn{font-size:11px;letter-spacing:2px;color:var(--mut);font-weight:800;text-transform:uppercase}
+.lvcard:before{content:"";position:absolute;inset:-40% -40% auto auto;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#6ee7ff22,transparent 70%);pointer-events:none}
+.journey{position:relative;height:84px;margin:18px 0 6px;border-radius:16px;background:#0a0f2ccc;border:1px solid #2f3b80aa;overflow:hidden}
+.journey .track{position:absolute;left:40px;right:40px;top:44%;height:2px;background:repeating-linear-gradient(90deg,#6ee7ff66 0 8px,transparent 8px 16px)}
+.journey .stop{position:absolute;top:44%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.journey .stop .planet{width:34px;height:34px;animation:none}
+.journey .stop small{position:absolute;top:36px;font-size:10px;color:var(--mut);white-space:nowrap;font-weight:700}
+.journey .ship{position:absolute;top:44%;transform:translate(-50%,-60%) rotate(45deg);font-size:26px;filter:drop-shadow(0 0 10px #ffd166);transition:left 1.6s cubic-bezier(.2,.8,.2,1)}
+.rank{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid #ffd16655;color:var(--yel);font-weight:800;font-size:13px;background:#ffd16612}
+.lesson .wc{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.lesson .wb{float:right;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.lesson .wb:hover{color:var(--acc);border-color:var(--acc)}
+.std-box{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.std-badge{font-weight:900;font-size:20px;padding:10px 16px;border-radius:14px;background:linear-gradient(135deg,#4054e0,#7b5cff);box-shadow:0 0 30px -8px #7b5cff;white-space:nowrap}
+.wcard textarea{width:100%;min-height:96px;resize:vertical;background:#080c26;border:1px solid #3b4aa8;border-radius:14px;color:var(--txt);font:inherit;font-size:calc(18px*var(--fs,1));padding:14px;outline:none;line-height:1.6}
+.wcard textarea:focus{box-shadow:0 0 0 4px #6ee7ff22;border-color:var(--acc)}
+.checks{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.checks div{display:flex;gap:8px;align-items:flex-start}
+.checks .ok{color:var(--acc)}.checks .no{color:var(--red)}.checks .bonus{color:var(--yel)}
+.stars{font-size:26px;letter-spacing:4px;color:var(--yel);text-shadow:0 0 16px #ffd16699}
+.stars .off{color:#ffffff22;text-shadow:none}
+.wdots{display:flex;gap:6px;margin:6px 0 14px}
+.wdots i{width:28px;height:6px;border-radius:4px;background:#ffffff1a}
+.wdots i.on{background:var(--acc);box-shadow:0 0 10px var(--acc)}.wdots i.done{background:var(--yel)}
+.logrow{border-top:1px solid #2f3b8066;padding:10px 0;font-size:14px}.logrow:first-child{border:0}
+.warp-flash{position:fixed;inset:0;pointer-events:none;z-index:69;background:radial-gradient(circle at 50% 50%,#ffffffaa,#6ee7ff33 30%,transparent 70%);animation:wf .9s ease-out forwards}
+@keyframes wf{from{opacity:1}to{opacity:0}}
+
+/* ---------- bảng sự kiện vũ trụ ---------- */
+.fxdock{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;gap:4px;padding:5px;border-radius:999px;background:#0a0f2cb8;border:1px solid #2f3b80aa;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.55;transition:opacity .25s}
+.fxdock:hover,.fxdock:focus-within{opacity:1}
+.fxdock button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;transition:transform .15s,background .15s}
+.fxdock button:hover{background:#6ee7ff22;transform:translateY(-3px) scale(1.12)}
+.fxdock button:focus-visible{outline:2px solid var(--acc)}
+.fxdock .mode{border-left:1px solid #2f3b80;border-radius:0 50% 50% 0;margin-left:2px}
+
+.lightmode{--bg:#e9ecff;--bg2:#ffffff;--card:#ffffffd9;--card2:#eef1ff;--line:#c9cff2;--txt:#141a3d;--mut:#55608f;--red2:#ffe3ee}
+html:has(body.lightmode){background:#dfe4ff}
+.lightmode #cosmos{opacity:.35}
+.lightmode .usage,.lightmode .opt.sel,.lightmode .opt.right,.lightmode .tokens.ans .tok{background:#dfe6ff!important}
+.lightmode .ex{background:#eef1ff!important}
+.lightmode .typer input,.lightmode .wcard textarea{background:#fff!important;color:var(--txt)}
+.lightmode header{background:#ffffffd9!important}
+.lightmode .journey{background:#ffffffaa}
+@media(max-width:720px){.journey .stop small{display:none}.planet{width:48px;height:48px}nav{overflow-x:auto;max-width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.fxdock button{width:30px;height:30px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.planet{animation:none!important}}
+nav{gap:clamp(10px,1.6vw,24px)!important}#nav button{white-space:nowrap}
+.brand small{white-space:nowrap}
+/* rung màn hình khi va chạm mạnh (chỉ rung nền, không rung chữ) */
+.lf-shake #cosmos{animation:lfshake .5s linear}
+@keyframes lfshake{10%{transform:translate(-6px,3px)}30%{transform:translate(5px,-4px)}50%{transform:translate(-4px,2px)}70%{transform:translate(3px,-2px)}90%{transform:translate(-1px,1px)}}
+@media(prefers-reduced-motion:reduce){.lf-shake #cosmos{animation:none}}
+.fxdock{flex-wrap:wrap;max-width:calc(100vw - 28px)}
+#heroes{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none}
+.lf-shake #heroes{animation:lfshake .5s linear}
+
+/* ---------- 🎬 bảng điều khiển hiệu ứng ---------- */
+.lfdir{position:fixed;left:16px;bottom:16px;z-index:70;font-family:"Segoe UI",system-ui,sans-serif}
+.lfdir-fab{all:unset;cursor:pointer;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:22px;position:relative;
+  background:radial-gradient(circle at 35% 30%,#2a3470,#121738);border:1px solid #3b4790;box-shadow:0 10px 30px -10px #000,0 0 0 4px #6ee7ff12;transition:transform .2s,box-shadow .2s}
+.lfdir-fab:hover{transform:translateY(-2px) rotate(-6deg);box-shadow:0 12px 34px -10px #000,0 0 0 4px #6ee7ff30}
+.lfdir-fab:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lfdir-fab .dot{position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:50%;background:#5a6290;border:2px solid #121738}
+.lfdir.auto .lfdir-fab .dot{background:#5ff2c4;box-shadow:0 0 10px #5ff2c4;animation:lfpulse 2s infinite}
+@keyframes lfpulse{50%{box-shadow:0 0 2px #5ff2c4}}
+.lfdir-panel{position:absolute;left:0;bottom:62px;width:min(340px,calc(100vw - 32px));max-height:min(80vh,640px);overflow:auto;padding:14px;border-radius:18px;
+  background:linear-gradient(180deg,#141a40f2,#0c1030f5);border:1px solid #2f3b80;box-shadow:0 30px 80px -30px #000;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom left;pointer-events:none;transition:.2s;scrollbar-width:thin}
+.lfdir.open .lfdir-panel{opacity:1;transform:none;pointer-events:auto}
+.lfdir-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lfdir-head b{font-size:15px;letter-spacing:.3px;color:#eef0ff}
+.lfsw{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:#cfd6ff}
+.lfsw input{display:none}.lfsw em{font-style:normal;font-weight:700}
+.lfsw span{width:40px;height:22px;border-radius:999px;background:#2a3263;position:relative;transition:.2s;border:1px solid #3b4790}
+.lfsw span:after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#aab3e0;transition:.2s}
+.lfsw input:checked+span{background:linear-gradient(135deg,#3fd3b0,#5aa8ff)}
+.lfsw input:checked+span:after{left:20px;background:#fff}
+.lfdir-freq{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.lfdir-freq small{color:#97a0cf;margin-right:auto;font-size:12px}
+.lfdir-freq button,.lfdir-foot button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#cfd6ff;border:1px solid #33407f;transition:.15s}
+.lfdir-freq button.on{background:#5aa8ff22;border-color:#5aa8ff;color:#fff}
+.lfdir-g{margin:12px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d96c8;font-weight:800}
+.lfdir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lfdir-grid button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff10;transition:.15s;text-align:center}
+.lfdir-grid button span{font-size:20px;line-height:1}
+.lfdir-grid button small{font-size:10.5px;color:#b9c1ec;line-height:1.25}
+.lfdir-grid button:hover{background:#6ee7ff14;border-color:#6ee7ff55;transform:translateY(-2px)}
+.lfdir-grid button:focus-visible,.lfdir-foot button:focus-visible,.lfdir-freq button:focus-visible{outline:2px solid var(--acc)}
+.lfdir-foot{display:flex;gap:8px;margin:10px 0 2px}
+.lfdir-foot button{flex:1;text-align:center}
+.lfdir-foot .stop:hover{border-color:#ff8fb3;color:#ffc2d6}
+.lfdir-foot .rand:hover{border-color:#5ff2c4;color:#c8fff0}
+.lightmode .lfdir-panel{background:#ffffffee;border-color:#c9cff2}
+.lightmode .lfdir-head b,.lightmode .lfdir-grid button small,.lightmode .lfsw{color:#28305f}
+.lightmode .lfdir-grid button{background:#eef1ff}
+@media(max-width:720px){.lfdir{left:10px;bottom:10px}.lfdir-fab{width:44px;height:44px;font-size:19px}}
+.lfsw span{flex:none;display:block}.lfsw em{display:inline}
