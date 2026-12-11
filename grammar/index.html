@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LingoForge · Trạm ngữ pháp</title>
+<link rel="stylesheet" href="../assets/cosmos.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt,#e8ecff);min-height:100vh;padding:70px 16px 60px}
+.wrap{width:min(980px,100%);margin:0 auto}
+a.back{color:var(--mut,#9aa5d6);text-decoration:none;font-size:14px}
+h1{font-size:clamp(30px,5vw,48px);font-weight:900;margin:8px 0 4px}
+h1 i{font-style:normal;background:linear-gradient(90deg,#6ee7ff,#b39dff,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut,#9aa5d6);line-height:1.7;margin-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bar button{padding:8px 16px;border-radius:999px;border:1px solid #2f3b80;background:#0b1030cc;color:var(--mut,#9aa5d6);font-weight:800;cursor:pointer}
+.bar button.on{color:#0b1030;background:linear-gradient(90deg,#6ee7ff,#b39dff);border-color:transparent}
+.bar.lv button{font-size:13px;padding:6px 12px}
+.bar.lv button small{opacity:.8;font-weight:600}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+.tools input{flex:1;min-width:200px;padding:9px 12px;border-radius:12px;border:1px solid #2f3b80;background:#060a22;color:#e8ecff}
+.prog{height:8px;border-radius:99px;background:#1a2150;overflow:hidden;flex-basis:100%}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#6ee7ff,#ffd166);transition:width .4s}
+.lvhd{margin:18px 0 8px;font-size:15px;color:var(--mut,#9aa5d6)}.lvhd b{color:#ffd166;font-size:20px;margin-right:8px}
+.g{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;margin-bottom:10px;border-radius:16px;background:var(--card,#0b1030cc);border:1px solid #2f3b80aa;backdrop-filter:blur(8px)}
+.g.done{border-color:#4ade8088}
+.g input{width:20px;height:20px;margin-top:2px;accent-color:#4ade80;cursor:pointer}
+.g .p{font-weight:800;font-size:16px}.g .v{color:var(--mut,#9aa5d6);font-size:14px;margin:4px 0 6px;line-height:1.6}
+.g .ex{font-size:15px;line-height:1.6}.g .ex span{display:block;color:var(--mut,#9aa5d6);font-size:13px}
+.g .ex button{margin-left:6px;border:0;background:none;cursor:pointer;font-size:15px}
+.empty{color:var(--mut,#9aa5d6);padding:30px;text-align:center}
+.note{margin-top:30px;color:var(--mut,#9aa5d6);font-size:12px;line-height:1.8;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <a class="back" href="../index.html">← Về LingoForge</a>
+ <h1>📘 Trạm <i>ngữ pháp</i></h1>
+ <p class="sub">Ngữ pháp trọng tâm theo cấp độ — tick ✅ điểm đã nắm để nhận <b>+3 XP</b> (đồng bộ lên tài khoản nếu đã đăng nhập).</p>
+ <div class="bar" id="langs"></div>
+ <div class="bar lv" id="lvs"></div>
+ <div class="tools"><input id="q" placeholder="🔎 Tìm mẫu câu, giải thích, ví dụ…"><span id="cnt"></span><div class="prog"><i id="pg"></i></div></div>
+ <div id="list" aria-live="polite"></div>
+ <p class="note">Tổng hợp theo khung CEFR · HSK 3.0 · JLPT phổ biến, chỉ mang tính tham khảo — không phải danh sách chính thức của Cambridge/Hanban/Japan Foundation.</p>
+</div>
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.LF_GRAMMAR, KEY = 'lf_grammar';
+  const E = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const done = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const VOICE = {en: 'en-US', zh: 'zh-CN', ja: 'ja-JP'};
+  let lang = (location.hash.slice(1) in D) ? location.hash.slice(1) : 'en', lv = 'all';
+  const id = (l, lvl, i) => `${l}:${lvl}:${i}`;
+  function bars() {
+    document.getElementById('langs').innerHTML = Object.entries(D).map(([k, v]) => `<button type="button" data-lang="${k}" class="${k === lang ? 'on' : ''}">${E(v.name)} · ${v.fw}</button>`).join('');
+    const d = done();
+    document.getElementById('lvs').innerHTML = `<button type="button" data-lv="all" class="${lv === 'all' ? 'on' : ''}">Tất cả</button>` +
+      D[lang].levels.map(L => { const n = L.items.filter((_, i) => d[id(lang, L.lv, i)]).length;
+        return `<button type="button" data-lv="${E(L.lv)}" class="${lv === L.lv ? 'on' : ''}">${E(L.lv)} <small>${n}/${L.items.length}</small></button>`; }).join('');
+  }
+  function list() {
+    const q = document.getElementById('q').value.trim().toLowerCase(), d = done();
+    let html = '', tot = 0, ok = 0;
+    for (const L of D[lang].levels) {
+      if (lv !== 'all' && L.lv !== lv) continue;
+      const rows = L.items.map((it, i) => ({it, k: id(lang, L.lv, i)})).filter(({it}) => !q || it.join(' ').toLowerCase().includes(q));
+      if (!rows.length) continue;
+      html += `<div class="lvhd"><b>${E(L.lv)}</b>${E(L.t)}</div>`;
+      for (const {it, k} of rows) {
+        tot++; if (d[k]) ok++;
+        html += `<label class="g ${d[k] ? 'done' : ''}"><input type="checkbox" data-k="${E(k)}" ${d[k] ? 'checked' : ''}>
+          <div><div class="p">${E(it[0])}</div><div class="v">${E(it[1])}</div>
+          <div class="ex">${E(it[2])}<button type="button" data-say="${E(it[2])}" aria-label="Nghe">🔊</button><span>${E(it[3])}</span></div></div></label>`;
+      }
+    }
+    document.getElementById('list').innerHTML = html || '<div class="empty">Không tìm thấy mục nào.</div>';
+    document.getElementById('cnt').textContent = `${ok}/${tot} đã nắm`;
+    document.getElementById('pg').style.width = tot ? (ok / tot * 100) + '%' : '0';
+  }
+  document.getElementById('langs').onclick = e => { const b = e.target.closest('[data-lang]'); if (!b) return; lang = b.dataset.lang; lv = 'all'; history.replaceState(null, '', '#' + lang); bars(); list(); };
+  document.getElementById('lvs').onclick = e => { const b = e.target.closest('[data-lv]'); if (!b) return; lv = b.dataset.lv; bars(); list(); };
+  document.getElementById('q').oninput = list;
+  document.getElementById('list').addEventListener('click', e => {
+    const s = e.target.closest('[data-say]'); if (!s) return; e.preventDefault();
+    if (!('speechSynthesis' in window)) return; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(s.dataset.say); u.lang = VOICE[lang]; u.rate = .9; speechSynthesis.speak(u);
+  });
+  document.getElementById('list').addEventListener('change', e => {
+    const k = e.target.dataset.k; if (!k) return; const d = done();
+    if (e.target.checked) d[k] = true; else delete d[k];
+    localStorage.setItem(KEY, JSON.stringify(d)); bars(); list();
+  });
+  bars(); list();
+})();
+</script>
+<script src="../assets/cosmos.js"></script>
+<script src="../assets/deepspace.js"></script>
+<!-- LF-ACCOUNT -->
+<script src="../assets/lf-config.js"></script>
+<script src="../assets/account.js"></script>
+<!-- /LF-ACCOUNT -->
+</body>
+</html>
