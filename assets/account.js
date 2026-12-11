@@ -107,8 +107,8 @@
   const dot = s => { const d = document.getElementById('lfDot'); if (d) d.className = 'lf-dot ' + (s || ''); };
   const open = tab => { $('#lfOv').classList.add('on'); render(tab); };
   const close = () => $('#lfOv').classList.remove('on');
-  root.addEventListener('click', e => { if (e.target.id === 'lfOv' || e.target.id === 'lfX') close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  root.addEventListener('click', e => { if (e.target.closest('#lfX')) close(); });
+  //document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   /* ================= NGỮ PHÁP (tab trong menu từng ngôn ngữ) ================= */
   const GKEY = 'lf_grammar', VOICE = {en: 'en-US', zh: 'zh-CN', ja: 'ja-JP'};
