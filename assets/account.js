@@ -267,7 +267,10 @@
     if (error) { dirty = true; dot('err'); if (/RATE_LIMIT/.test(error.message)) pushTimer = setTimeout(push, 12000); else console.warn('[LingoForge sync]', error); return; }
     myStat = data; dot('ok'); paintBtn();
   }
-  async function pull() {
+    async function pull() {
+    const P = s => { try { return JSON.parse(s); } catch { return undefined; } };
+    const C = v => { const o = P(v); return o === undefined ? v : JSON.stringify(o, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((r, kk) => (r[kk] = x[kk], r), {}) : x); };
+    const SAME = (a, b) => { const ka = Object.keys(a); return ka.length === Object.keys(b).length && ka.every(k => k in b && (a[k] === b[k] || C(a[k]) === C(b[k]))); };
     dot('busy');
     const {data, error} = await sb.from('progress').select('*').eq('user_id', user.id).maybeSingle();
     if (error) { dot('err'); console.warn('[LingoForge pull]', error); return; }
@@ -278,16 +281,18 @@
     else if (!Object.keys(cloud).length) next = local;
     else next = merge(local, cloud);
     RAW_SET.call(LS, 'lf_acct_uid', user.id);
-    const changed = JSON.stringify(next) !== JSON.stringify(local);
+    const changed = !SAME(next, local);
     if (changed) {
       suppress = true;
       for (const k of Object.keys(local)) if (!(k in next)) RAW_DEL.call(LS, k);
       for (const [k, v] of Object.entries(next)) RAW_SET.call(LS, k, v);
       suppress = false;
     }
-    if (JSON.stringify(next) !== JSON.stringify(cloud)) { dirty = true; await push(true); } else dot('ok');
-    if (changed && !sessionStorage.getItem('lf_reloaded')) { sessionStorage.setItem('lf_reloaded', '1'); location.reload(); }
-    else sessionStorage.removeItem('lf_reloaded');
+    if (!SAME(next, cloud)) { dirty = true; await push(true); } else dot('ok');
+    const FLAG = 'lf_acct_loaded_' + user.id;            // lưu vĩnh viễn trên máy, không đồng bộ
+    const first = !LS.getItem(FLAG);
+    RAW_SET.call(LS, FLAG, '1');
+    if (changed && first) location.reload();             // chỉ 1 lần duy nhất / máy / tài khoản
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) push(); });
 
