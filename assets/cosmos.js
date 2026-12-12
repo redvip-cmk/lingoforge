@@ -1,5 +1,5 @@
 /* =====================================================================
-   LingoForge · COSMOS engine v3  (canvas 2D thuần, không thư viện ngoài)
+   LingoForge · COSMOS engine v4  (canvas 2D thuần, không thư viện ngoài)
    - Hành tinh dựng từng pixel trên khối cầu (texture thủ tục, tự quay,
      ngày/đêm, khí quyển, vành đai Sao Thổ, Mặt Trăng)
    - Chuột: thị sai nhiều lớp, thấu kính hấp dẫn, bụi sao, sóng xung kích,
@@ -131,6 +131,7 @@
   let mx=0,my=0,tmx=0,tmy=0,px=-999,py=-999,spx=-999,spy=-999,pin=false,hover=-1,scrollV=0,lastScroll=0;
   const HOOK={back:[],front:[],step:[],resize:[]};
   const LENS=[]; // {x,y,R,k} – thấu kính cố định (hố đen…)
+  const SUN={x:0,y:0,r:0};
   const LAYERS=[{n:520,r:[.3,.9],p:.008,a:[.25,.7],lens:.25},{n:200,r:[.6,1.4],p:.022,a:[.4,.9],lens:.6},{n:60,r:[1.1,2.2],p:.05,a:[.6,1],lens:1}];
   const TINT=['#ffffff','#cfe8ff','#fff2d6','#d9d2ff','#ffd9e6'];
   const PL=[['Thuỷ',.16,4.2,.88,.2,0],['Kim',.23,6.5,2.25,-.08,0],['Trái Đất',.31,7.2,3.65,1,.41],['Hoả',.39,5.4,6.87,.95,.44],
@@ -170,7 +171,7 @@
       POS.push({i,p,x:cxs+ca*p[1]*S.R,y:cys+sa*p[1]*S.R*tilt,z:sa,L:[-ca,-sa*tilt,-sa*Math.sqrt(1-tilt*tilt)]})});
     const draw1=o=>{const p=o.p,sc=(1+o.z*.16)*(o.i===hover?1.35:1),R=Math.max(2,Math.round(p[2]*sp));
       if(!TEX[p[0]]){if(o.i===pending)texOf(p[0]);cx.fillStyle='rgba(150,160,200,.5)';cx.beginPath();cx.arc(o.x,o.y,R*sc,0,Math.PI*2);cx.fill();o.r=R*sc;return}
-      if(frame%2===0||!OFF[o.i].width)renderSphere(OFF[o.i],p[0],R,ROT[o.i],o.L,p[5]);
+      if((frame+o.i)%3===0||!OFF[o.i].width||o.i===hover)renderSphere(OFF[o.i],p[0],R,ROT[o.i],o.L,p[5]);
       const d=OFF[o.i].width*sc;
       if(p[0]==='Thổ')drawRings(cx,o.x,o.y,R*sc,false);
       cx.globalAlpha=clamp(.8+o.z*.2,0,1);cx.drawImage(OFF[o.i],o.x-d/2,o.y-d/2,d,d);cx.globalAlpha=1;
@@ -179,10 +180,10 @@
       if(p[0]==='Trái Đất'){const ma=t*.0012,mr=R*sc*2.6;const mxp=o.x+Math.cos(ma)*mr,myp=o.y+Math.sin(ma)*mr*.35;
         cx.fillStyle=Math.sin(ma)>0?'#d8d6d0':'#8a8986';cx.beginPath();cx.arc(mxp,myp,Math.max(1.2,R*sc*.27),0,Math.PI*2);cx.fill()}
       o.r=R*sc;
-      if(o.i===hover){cx.font='700 12px system-ui,Segoe UI,sans-serif';cx.fillStyle='rgba(238,240,255,.95)';cx.textAlign='center';
+      if(o.i===hover){cx.font='600 11px ui-monospace,Consolas,monospace';cx.fillStyle='rgba(238,240,255,.95)';cx.textAlign='center';
         cx.fillText(p[0],o.x,o.y-R*sc-12);cx.strokeStyle='rgba(110,231,255,.6)';cx.beginPath();cx.arc(o.x,o.y,R*sc+6,0,Math.PI*2);cx.stroke()}};
     POS.filter(o=>o.z<0).forEach(draw1);
-    const sr=Math.min(W,H)*(W<760?.05:.04),pul=1+Math.sin(t*.002)*.03;
+    const sr=Math.min(W,H)*(W<760?.05:.04),pul=1+Math.sin(t*.002)*.03;SUN.x=cxs;SUN.y=cys;SUN.r=sr;
     const dm=Math.hypot(spx-cxs,spy-cys),near=pin?smooth(320,40,dm):0;
     const cor=cx.createRadialGradient(cxs,cys,sr*.8,cxs,cys,sr*(6+near*3)*pul);
     cor.addColorStop(0,'rgba(255,220,140,.6)');cor.addColorStop(.25,'rgba(255,160,60,.2)');cor.addColorStop(1,'rgba(255,110,40,0)');
@@ -274,19 +275,22 @@
   const IMG={};
   function sphere(name,size=64){
     if(!GEN[name])name='Mặt Trăng';const key=name+'|'+size;if(IMG[key])return IMG[key];
+    const SK='lfsph4|'+key;try{const v=sessionStorage.getItem(SK);if(v)return IMG[key]=v}catch(e){}
     const ringed=name==='Thổ',R=Math.round(size/(ringed?2.6:2.3)),pad=ringed?R*1.6:R*.6,c=document.createElement('canvas');
     c.width=c.height=Math.round(R*2+pad*2+4);const g=c.getContext('2d'),m=c.width/2;
     const off=renderSphere(document.createElement('canvas'),name,R,1.2,[-.55,-.45,.7],name==='Thổ'?.47:name==='Trái Đất'?.41:0);
     if(ringed)drawRings(g,m,m,R,false);
     g.drawImage(off,m-off.width/2,m-off.height/2);glowRim(g,m,m,R,name,[-.55,-.45]);
     if(ringed)drawRings(g,m,m,R,true);
-    return IMG[key]=c.toDataURL('image/png')}
+    const url=c.toDataURL('image/png');try{sessionStorage.setItem(SK,url)}catch(e){}return IMG[key]=url}
   window.COSMOS={
     warp(){if(RM)return;warp=60;const f=document.createElement('div');f.className='warp-flash';document.body.appendChild(f);setTimeout(()=>f.remove(),950)},
     meteor(n=3){for(let i=0;i<n;i++)meteor1()},
     shower,sphere,fixLinks,renderSphere,texOf,noise,fbm,
     burst(x,y,c='#ffd166',n=30){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=rnd(.5,4);dust.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:rnd(1,2.8),l:60,L:60,c})}},
     on(k,f){HOOK[k]&&HOOK[k].push(f)},
+    ripple(x,y,a=1){if(!RM)waves.push({x,y,r:4,a})},
+    sun(){return SUN},
     lens:LENS,
     get state(){return ST()},
     planets:['Thuỷ','Kim','Trái Đất','Hoả','Mộc','Thổ','Thiên Vương','Hải Vương','Diêm Vương']
@@ -295,3 +299,4 @@
   if(!RM)raf=requestAnimationFrame(loop);else draw();
   document.querySelectorAll('img[data-planet]').forEach(im=>{im.src=sphere(im.dataset.planet,+im.dataset.size||96)});
 })();
+

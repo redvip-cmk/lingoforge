@@ -1,4 +1,4 @@
-/* LingoForge · account.js v2 — Đăng nhập / tạo tài khoản / hồ sơ / đồng bộ / xếp hạng (Supabase)
+/* LingoForge · account.js v3 — Đăng nhập / tạo tài khoản / hồ sơ / đồng bộ / xếp hạng (Supabase)
    + tab "📘 Ngữ pháp" nằm ngay trong thanh menu của từng ngôn ngữ (en / zh / ja).
    Cần nạp trước: assets/lf-config.js. Không sửa logic cũ: chỉ đọc/ghi localStorage mà trang vốn dùng. */
 (() => {
@@ -11,7 +11,7 @@
   const LANG = /\/en\//.test(PATH) ? 'en' : /\/zh\//.test(PATH) ? 'zh' : /\/ja\//.test(PATH) ? 'ja' : '';
   const LS = window.localStorage;
   const RAW_SET = Storage.prototype.setItem, RAW_DEL = Storage.prototype.removeItem;
-  const isSyncKey = k => k && !k.startsWith('sb-') && !k.startsWith('lf_acct_');
+  const isSyncKey = k => k && !k.startsWith('sb-') && !k.startsWith('lf_acct_') && !k.startsWith('lf_ui_') && !k.startsWith('lingoforge_');  // bỏ qua phiên đăng nhập + tuỳ chọn giao diện riêng từng máy
   const RANKS = [[0,'🧑‍🚀 Học viên mặt đất'],[200,'🚀 Phi hành gia tập sự'],[1000,'🛰️ Hoa tiêu quỹ đạo'],[3000,'🌙 Chỉ huy trạm Mặt Trăng'],[8000,'🪐 Thuyền trưởng liên hành tinh'],[20000,'🌌 Nhà du hành liên sao'],[50000,'✨ Huyền thoại thiên hà']];
   const rankOf = xp => RANKS.reduce((a, r) => xp >= r[0] ? r[1] : a, RANKS[0][1]);
   const AVATARS = ['🧑‍🚀','👩‍🚀','👨‍🚀','🚀','🛸','🪐','🌙','⭐','🌟','☄️','🐱','🐶','🦊','🐼','🐉','🤖','👾','🦄','🐧','🦉'];
@@ -227,6 +227,7 @@
     if (/rate limit|too many|429/i.test(t)) return 'Quá nhiều yêu cầu, thử lại sau ít phút.';
     if (/RATE_LIMIT/.test(t)) return 'Thao tác quá nhanh, thử lại sau vài giây.';
     if (/captcha/i.test(t)) return 'Xác minh CAPTCHA thất bại, thử lại.';
+    if (/BIRTH_YEAR|birth_ok/.test(t)) return 'Năm sinh không hợp lệ.';
     if (/Password should be/i.test(t)) return 'Mật khẩu quá yếu (tối thiểu 8 ký tự).';
     if (/username_fmt/.test(t)) return 'Username chỉ gồm a-z, 0-9, _ (3–20 ký tự).';
     if (/duplicate key.*username/.test(t)) return 'Username đã có người dùng.';
@@ -267,7 +268,17 @@
     if (error) { dirty = true; dot('err'); if (/RATE_LIMIT/.test(error.message)) pushTimer = setTimeout(push, 12000); else console.warn('[LingoForge sync]', error); return; }
     myStat = data; dot('ok'); paintBtn();
   }
-    async function pull() {
+    /* Sau khi kéo dữ liệu cloud về: nạp lại srs/hist đang nằm trong bộ nhớ của trang,
+     nếu không lần ghi kế tiếp của trang sẽ ghi đè mất tiến độ vừa đồng bộ. */
+  function refreshPage() {
+    try {
+      (0, eval)(`(function(){if(typeof ST==='undefined')return;
+        if(typeof srs!=='undefined'){srs=ST.get('srs',{});if(typeof lfFixSrs==='function')lfFixSrs()}
+        if(typeof hist!=='undefined')hist=ST.get('hist',[]);
+        if(typeof view!=='undefined'&&typeof go==='function'&&['home','path','review','hist','test'].includes(view))go(view)})()`);
+    } catch (e) { console.warn('[LingoForge refresh]', e); }
+  }
+  async function pull() {
     const P = s => { try { return JSON.parse(s); } catch { return undefined; } };
     const C = v => { const o = P(v); return o === undefined ? v : JSON.stringify(o, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((r, kk) => (r[kk] = x[kk], r), {}) : x); };
     const SAME = (a, b) => { const ka = Object.keys(a); return ka.length === Object.keys(b).length && ka.every(k => k in b && (a[k] === b[k] || C(a[k]) === C(b[k]))); };
@@ -287,6 +298,7 @@
       for (const k of Object.keys(local)) if (!(k in next)) RAW_DEL.call(LS, k);
       for (const [k, v] of Object.entries(next)) RAW_SET.call(LS, k, v);
       suppress = false;
+      refreshPage();
     }
     if (!SAME(next, cloud)) { dirty = true; await push(true); } else dot('ok');
     const FLAG = 'lf_acct_loaded_' + user.id;            // lưu vĩnh viễn trên máy, không đồng bộ
@@ -295,6 +307,7 @@
     if (changed && first) location.reload();             // chỉ 1 lần duy nhất / máy / tài khoản
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) push(); });
+  addEventListener('pagehide', () => { if (dirty) push(); });
 
   /* ================= Phiên ================= */
   async function loadProfile() { const {data} = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle(); profile = data; }
@@ -423,7 +436,7 @@
       <div class="row"><div><label>Tên hiển thị</label><input name="dn" maxlength="40" value="${E(p.display_name)}"></div>
       <div><label>Username</label><input name="u" maxlength="20" value="${E(p.username)}"></div></div>
       <div class="row"><div><label>Giới tính</label><select name="g">${Object.entries(GENDER).map(([k, v]) => `<option value="${k}" ${p.gender === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-      <div><label>Năm sinh</label><input name="by" type="number" min="1920" max="2025" value="${E(p.birth_year || '')}"></div></div>
+      <div><label>Năm sinh</label><input name="by" type="number" min="1920" max="${new Date().getFullYear()}" value="${E(p.birth_year || '')}"></div></div>
       <label>Sở thích</label>${chipBox('hobbies', HOBBY_PRESET, p.hobbies || [])}
       <label>🎯 Tag mục tiêu</label>${chipBox('goals', GOAL_PRESET, p.goals || [])}
       <label>Bio <span id="bc"></span></label><textarea name="bio" maxlength="300">${E(p.bio)}</textarea>
@@ -475,3 +488,4 @@
     };
   }
 })();
+

@@ -1,28 +1,41 @@
 ﻿# PROJECT CONTEXT
 - Path: D:\Something\Web\lingoforge
-- Time: 2026-12-11 08:18
-- Total files: 18
+- Time: 2026-12-12 08:06
+- Total files: 31
 
 ## 1. FILE LIST
 ```
 .gitignore  (0 KB)
 .nojekyll  (0 KB)
-index.html  (5.9 KB)
+index.html  (6.6 KB)
+index.html.bak  (5.9 KB)
 NOTICE.md  (3 KB)
 README.md  (4.1 KB)
+SETUP_ACCOUNT.md  (2.4 KB)
+assets\account.js  (38.3 KB)
 assets\anime.js  (24 KB)
 assets\cosmos.css  (12.9 KB)
 assets\cosmos.js  (23 KB)
 assets\deepspace.js  (25 KB)
 assets\director.js  (10.8 KB)
 assets\heroes.js  (24.6 KB)
+assets\lf-config.js  (0.7 KB)
 assets\practice.js  (29.4 KB)
-en\index.html  (1165.7 KB)
-ja\index.html  (1022.1 KB)
-ja\kana.html  (83.3 KB)
-ja\kanji.html  (685 KB)
+en\index.html  (1166.6 KB)
+en\index.html.bak  (1165.7 KB)
+grammar\data.js  (24.7 KB)
+grammar\index.html  (7.2 KB)
+ja\index.html  (1023 KB)
+ja\index.html.bak  (1022.1 KB)
+ja\kana.html  (84.2 KB)
+ja\kana.html.bak  (83.3 KB)
+ja\kanji.html  (685.9 KB)
+ja\kanji.html.bak  (685 KB)
+supabase\schema.sql  (8.3 KB)
+tools\apply_account.py  (1.3 KB)
 tools\apply_cosmos.py  (2 KB)
-zh\index.html  (1103.6 KB)
+zh\index.html  (1104.6 KB)
+zh\index.html.bak  (1103.6 KB)
 ```
 
 ## 2. SOURCE + CONFIG
@@ -32,11 +45,12 @@ zh\index.html  (1103.6 KB)
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LingoForge · Hành trình ngôn ngữ xuyên thiên hà</title>
 <meta name="description" content="Học từ vựng English · 中文 · 日本語 như một cuộc phiêu lưu vũ trụ: flashcard, ôn tập ngắt quãng, phòng thi, đặt câu theo chuẩn IELTS · HSK · JLPT.">
-<link rel="stylesheet" href="assets/cosmos.css">
+<script>document.write('<link rel="stylesheet" href="assets/cosmos.css?t='+Date.now()+'">')</script>
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:64px 18px 70px}
@@ -80,11 +94,15 @@ footer{margin-top:28px;color:var(--mut);font-size:12px;text-align:center;line-he
 <div class="std"><b>Luật bay chung:</b> lộ trình chia theo <b>bài</b> (mỗi bài ghi rõ số từ và số đã học) · thẻ "Đã nhớ / Cần ôn" giãn 1→3→7→16→35 ngày · phòng thi 50 câu, Hardcore và Combo · ✍️ Đặt câu: chọn ngẫu nhiên từ trong bài, chấm theo chuẩn cấp độ, nhận ⭐ · XP và cấp bậc phi hành · tiến độ lưu ngay trên trình duyệt, không gửi đi đâu.</div>
 <p class="hint">🖱️ Rê chuột bẻ cong ánh sao · lại gần hố đen / pulsar / Mặt Trời để xem chúng phản ứng · click tạo sóng xung kích · bấm vào đĩa bay để đuổi nó đi<br>Bấm 🎬 ở góc trái dưới: bật/tắt <b>ngẫu nhiên</b>, chọn tần suất, hoặc tự gọi 17 hiệu ứng vũ trụ &amp; anime.</p>
 <footer>Dự án học tập cá nhân, không liên kết với Oxford, IELTS, Hanban/CLEC hay Japan Foundation.<br>Nguồn dữ liệu và giấy phép: <a href="NOTICE.md">NOTICE.md</a></footer>
-<script src="assets/cosmos.js"></script>
-<script src="assets/deepspace.js"></script>
-<script src="assets/heroes.js"></script>
-<script src="assets/anime.js"></script>
-<script src="assets/director.js"></script>
+<script>document.write('<script src="assets/cosmos.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="assets/deepspace.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="assets/heroes.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="assets/anime.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="assets/director.js?t='+Date.now()+'"><\/script>')</script>
+<!-- LF-ACCOUNT -->
+<script>document.write('<script src="assets/lf-config.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="assets/account.js?t='+Date.now()+'"><\/script>')</script>
+<!-- /LF-ACCOUNT -->
 </body>
 </html>
 
@@ -165,6 +183,523 @@ Settings › Pages › *Deploy from a branch* › `main` / `/ (root)`. Đường
 
 ## Giấy phép
 Xem [NOTICE.md](NOTICE.md).
+
+````
+
+### SETUP_ACCOUNT.md
+````md
+# LingoForge · Tài khoản, đồng bộ, xếp hạng, ngữ pháp
+
+## Cài đặt (khoảng 5 phút)
+1. Chép các file này vào repo `lingoforge`, giữ nguyên cấu trúc thư mục:
+   `assets/account.js`, `assets/lf-config.js`, `grammar/index.html`, `grammar/data.js`, `tools/apply_account.py`, `supabase/schema.sql`
+2. **Supabase → SQL Editor**: dán `supabase/schema.sql` → Run.
+3. **Project Settings → API**: copy *Project URL* + *anon/publishable key* → dán vào `assets/lf-config.js`.
+4. **Authentication → URL Configuration**:
+   - Site URL: `https://<user>.github.io/lingoforge/`
+   - Redirect URLs: thêm `https://<user>.github.io/lingoforge/**` (và `http://localhost:*/**` nếu test ở máy)
+5. Chạy `python tools/apply_account.py` để gắn nút 👤 + 📘 vào 6 trang.
+6. Commit + push (không commit `*.bak`).
+
+## Chống DDoS / spam — nên bật thêm trong Dashboard
+| Ở đâu | Bật gì |
+|---|---|
+| Authentication → Attack Protection | **CAPTCHA (Cloudflare Turnstile)** → dán secret key; site key dán vào `TURNSTILE_SITEKEY` |
+| Authentication → Rate Limits | Sign-up/sign-in ≈ 30 / 5 phút / IP; email ≈ 2–4 / giờ |
+| Authentication → Providers → Email | Bật *Confirm email*, mật khẩu tối thiểu 8 ký tự |
+| Authentication → Attack Protection | Bật *Leaked password protection* (nếu gói hỗ trợ) |
+
+Đã có sẵn trong code:
+- **Client:** honeypot chặn bot, chặn submit < 1.5s, khoá đăng nhập tăng dần (15s → 15 phút) sau 3 lần sai, cooldown tạo tk 60s / gửi mail 90s, debounce đồng bộ ≥ 11s.
+- **Server (Postgres):** RLS (mỗi người chỉ đọc/sửa của mình), throttle ghi tiến độ 10s/lần, hồ sơ 3s/lần, giới hạn dữ liệu 3 MB, ràng buộc độ dài mọi trường, XP **tính phía server** (không gửi XP từ client), bảng xếp hạng qua hàm chỉ trả trường công khai (không lộ email, bio, năm sinh).
+
+## Cách đồng bộ hoạt động
+- Đồng bộ **toàn bộ localStorage** của app (vf_, jf_, jkn_, …) nên không cần sửa code cũ.
+- Đăng nhập lần đầu: dữ liệu đang có trên máy được **gộp** lên tài khoản (thẻ SRS lấy bản tiến xa hơn, lịch sử gộp không trùng).
+- Máy dùng chung: khi đăng xuất có hỏi xoá tiến độ khỏi máy.
+- XP = từ "Đã nhớ" ×10 + ⭐ đặt câu ×5 + điểm ngữ pháp ×3 (giống công thức trong practice.js).
+
+````
+
+### assets\account.js
+````js
+/* LingoForge · account.js v2 — Đăng nhập / tạo tài khoản / hồ sơ / đồng bộ / xếp hạng (Supabase)
+   + tab "📘 Ngữ pháp" nằm ngay trong thanh menu của từng ngôn ngữ (en / zh / ja).
+   Cần nạp trước: assets/lf-config.js. Không sửa logic cũ: chỉ đọc/ghi localStorage mà trang vốn dùng. */
+(() => {
+  if (window.__LF_ACCOUNT) return; window.__LF_ACCOUNT = 1;
+  const CFG = window.LF_CONFIG || {};
+  const ME = document.currentScript && document.currentScript.src;
+  const BASE = ME ? ME.replace(/assets\/account\.js.*$/, '') : '../';
+  const CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  const PATH = location.pathname;
+  const LANG = /\/en\//.test(PATH) ? 'en' : /\/zh\//.test(PATH) ? 'zh' : /\/ja\//.test(PATH) ? 'ja' : '';
+  const LS = window.localStorage;
+  const RAW_SET = Storage.prototype.setItem, RAW_DEL = Storage.prototype.removeItem;
+  const isSyncKey = k => k && !k.startsWith('sb-') && !k.startsWith('lf_acct_');
+  const RANKS = [[0,'🧑‍🚀 Học viên mặt đất'],[200,'🚀 Phi hành gia tập sự'],[1000,'🛰️ Hoa tiêu quỹ đạo'],[3000,'🌙 Chỉ huy trạm Mặt Trăng'],[8000,'🪐 Thuyền trưởng liên hành tinh'],[20000,'🌌 Nhà du hành liên sao'],[50000,'✨ Huyền thoại thiên hà']];
+  const rankOf = xp => RANKS.reduce((a, r) => xp >= r[0] ? r[1] : a, RANKS[0][1]);
+  const AVATARS = ['🧑‍🚀','👩‍🚀','👨‍🚀','🚀','🛸','🪐','🌙','⭐','🌟','☄️','🐱','🐶','🦊','🐼','🐉','🤖','👾','🦄','🐧','🦉'];
+  const HOBBY_PRESET = ['Đọc sách','Anime','Manga','Phim','Âm nhạc','Game','Du lịch','Lập trình','Thể thao','Nấu ăn','Vẽ','Nhiếp ảnh'];
+  const GOAL_PRESET = ['IELTS 6.5+','TOEIC 800+','HSK 4','HSK 6','JLPT N3','JLPT N2','JLPT N1','Du học','Đi làm','Giao tiếp','Du lịch','20 từ/ngày','Đọc manga gốc'];
+  const GENDER = {hidden:'Không tiết lộ', male:'Nam', female:'Nữ', other:'Khác'};
+  const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ================= UI ================= */
+  const css = `
+  #lfA{--a:#6ee7ff;--b:#b39dff;--y:#ffd166;--bg:#0b1030f2;--ln:#2f3b80;--t:#e8ecff;--m:#9aa5d6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .lf-acc{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;border:1px solid var(--line,#2f3b80);background:transparent;color:var(--txt,#e8ecff);font:700 12px system-ui,sans-serif;cursor:pointer;white-space:nowrap;max-width:220px}
+  .lf-acc:hover{border-color:var(--acc,#6ee7ff)}
+  .lf-acc .t{overflow:hidden;text-overflow:ellipsis}
+  .lf-acc.float{position:fixed;top:14px;right:14px;z-index:9990;padding:8px 14px;font-size:13px;background:#0b1030cc;backdrop-filter:blur(8px)}
+  .lf-dot{width:7px;height:7px;border-radius:50%;background:#7f8bb8;flex:none}.lf-dot.ok{background:#4ade80}.lf-dot.busy{background:#ffd166}.lf-dot.err{background:#f87171}
+  @media(max-width:720px){.lf-acc .t{display:none}}
+  #lfA .ov{position:fixed;inset:0;z-index:9995;background:#02041099;backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto}
+  #lfA .ov.on{display:flex}
+  #lfA .box{width:min(560px,100%);background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:20px 22px 22px;color:var(--t);box-shadow:0 30px 80px -20px #000}
+  #lfA .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0;max-width:none}#lfA .hd b{font-size:18px}
+  #lfA .x{background:none;border:0;color:var(--m);font-size:22px;cursor:pointer}
+  #lfA .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  #lfA .tabs button{flex:1;min-width:90px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--m);font-weight:700;cursor:pointer}
+  #lfA .tabs button.on{color:#0b1030;background:linear-gradient(90deg,var(--a),var(--b));border-color:transparent}
+  #lfA label{display:block;font-size:12px;color:var(--m);margin:10px 0 4px;font-weight:700}
+  #lfA input,#lfA select,#lfA textarea{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid var(--ln);background:#060a22;color:var(--t);font:14px system-ui,sans-serif}
+  #lfA input:focus,#lfA select:focus,#lfA textarea:focus{outline:2px solid #6ee7ff88;border-color:var(--a)}
+  #lfA textarea{min-height:70px;resize:vertical}
+  #lfA .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #lfA .btn{margin-top:14px;width:100%;padding:11px;border-radius:12px;border:0;font-weight:800;cursor:pointer;color:#0b1030;background:linear-gradient(90deg,var(--a),var(--b))}
+  #lfA .btn.ghost{background:transparent;color:var(--t);border:1px solid var(--ln)}
+  #lfA .btn:disabled{opacity:.5;cursor:wait}
+  #lfA .msg{min-height:18px;margin-top:10px;font-size:13px}#lfA .msg.err{color:#fca5a5}#lfA .msg.ok{color:#86efac}
+  #lfA .hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+  #lfA .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  #lfA .chip{padding:4px 10px;border-radius:999px;border:1px solid var(--ln);font-size:12px;cursor:pointer;color:var(--m);background:transparent}
+  #lfA .chip.on{color:#0b1030;background:var(--y);border-color:var(--y);font-weight:700}
+  #lfA .av{display:flex;flex-wrap:wrap;gap:4px}#lfA .av button{font-size:20px;width:38px;height:38px;border-radius:10px;border:1px solid transparent;background:#060a22;cursor:pointer}
+  #lfA .av button.on{border-color:var(--a);box-shadow:0 0 12px #6ee7ff66}
+  #lfA .hint{font-size:12px;color:var(--m);margin-top:4px}
+  #lfA .lb{list-style:none;padding:0;margin:6px 0 0;max-height:52vh;overflow:auto}
+  #lfA .lb li{display:grid;grid-template-columns:44px 34px 1fr auto;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #2f3b8055}
+  #lfA .lb li.me{background:#6ee7ff18;border-radius:10px}
+  #lfA .lb .p{font-weight:900;text-align:center}#lfA .lb .n small{display:block;color:var(--m);font-size:11px}#lfA .lb .xp{font-weight:800;color:var(--y)}
+  #lfA .card{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.7}
+  #lfA .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}#lfA .stat b{display:block;font-size:18px;color:var(--y)}
+  @media(max-width:520px){#lfA .row{grid-template-columns:1fr}#lfA .stat{grid-template-columns:repeat(2,1fr)}}
+  /* ---- Ngữ pháp trong trang ---- */
+  .lfg{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+  .lfg h1{font-size:clamp(26px,4vw,40px);font-weight:900;margin:0 0 4px}
+  .lfg .sub{color:var(--mut,#9aa5d6);line-height:1.7;margin-bottom:14px}
+  .lfg .bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .lfg .bar button{padding:6px 13px;border-radius:999px;border:1px solid var(--line,#2f3b80);background:transparent;color:var(--mut,#9aa5d6);font-weight:800;font-size:13px;cursor:pointer}
+  .lfg .bar button.on{color:#fff;background:var(--acc2,#5b5bd6);border-color:transparent}
+  .lfg .bar small{opacity:.8;font-weight:600}
+  .lfg .tl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+  .lfg .tl input{flex:1;min-width:200px;padding:9px 12px;border-radius:12px;border:1px solid var(--line,#2f3b80);background:var(--card2,#060a22);color:var(--txt,#e8ecff)}
+  .lfg .pg{height:7px;border-radius:99px;background:var(--line,#1a2150);overflow:hidden;flex-basis:100%}
+  .lfg .pg i{display:block;height:100%;background:linear-gradient(90deg,var(--acc,#6ee7ff),#ffd166);transition:width .4s}
+  .lfg .lh{margin:18px 0 8px;font-size:14px;color:var(--mut,#9aa5d6)}.lfg .lh b{color:#ffd166;font-size:19px;margin-right:8px}
+  .lfg .g{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;margin-bottom:10px;border-radius:16px;background:var(--card,#0b1030cc);border:1px solid var(--line,#2f3b80);cursor:pointer}
+  .lfg .g.done{border-color:#4ade8099}
+  .lfg .g input{width:19px;height:19px;margin-top:2px;accent-color:#4ade80;cursor:pointer}
+  .lfg .p{font-weight:800;font-size:16px}.lfg .v{color:var(--mut,#9aa5d6);font-size:14px;margin:4px 0 6px;line-height:1.6}
+  .lfg .ex{font-size:15px;line-height:1.6}.lfg .ex span{display:block;color:var(--mut,#9aa5d6);font-size:13px}
+  .lfg .ex button{margin-left:6px;border:0;background:none;cursor:pointer;font-size:15px}
+  .lfg .note{margin-top:24px;color:var(--mut,#9aa5d6);font-size:12px;text-align:center}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  const root = document.createElement('div'); root.id = 'lfA';
+  root.innerHTML = `<div class="ov" id="lfOv" role="dialog" aria-modal="true"><div class="box">
+     <div class="hd"><b id="lfTitle">Trạm phi hành</b><button type="button" class="x" id="lfX" aria-label="Đóng">×</button></div>
+     <div class="tabs" id="lfTabs"></div><div id="lfBody"></div><div class="msg" id="lfMsg" aria-live="polite"></div>
+   </div></div>`;
+  const $ = (s, r = root) => r.querySelector(s);
+  const accBtn = document.createElement('button');
+  accBtn.type = 'button'; accBtn.className = 'lf-acc'; accBtn.title = 'Tài khoản';
+  accBtn.innerHTML = '<span class="lf-dot" id="lfDot"></span><span id="lfBtnT">👤 <span class="t">Đăng nhập</span></span>';
+  accBtn.addEventListener('click', () => open());
+
+  function mount() {
+    document.body.appendChild(root);
+    const tools = document.querySelector('header .tools');
+    if (tools) tools.appendChild(accBtn);                     // nằm trong thanh header, không đè menu
+    else { accBtn.classList.add('float'); document.body.appendChild(accBtn); }
+    if (LANG) mountGrammarTab();
+  }
+  document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
+
+  const msg = (t, cls = '') => { const m = $('#lfMsg'); m.className = 'msg ' + cls; m.textContent = t || ''; };
+  const dot = s => { const d = document.getElementById('lfDot'); if (d) d.className = 'lf-dot ' + (s || ''); };
+  const open = tab => { $('#lfOv').classList.add('on'); render(tab); };
+  const close = () => $('#lfOv').classList.remove('on');
+  root.addEventListener('click', e => { if (e.target.closest('#lfX')) close(); });
+  //document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  /* ================= NGỮ PHÁP (tab trong menu từng ngôn ngữ) ================= */
+  const GKEY = 'lf_grammar', VOICE = {en: 'en-US', zh: 'zh-CN', ja: 'ja-JP'};
+  let gData = null;
+  const loadGrammar = () => gData ? Promise.resolve(gData) : new Promise((res, rej) => {
+    if (window.LF_GRAMMAR) return res(gData = window.LF_GRAMMAR);
+    const s = document.createElement('script'); s.src = BASE + 'grammar/data.js';
+    s.onload = () => res(gData = window.LF_GRAMMAR); s.onerror = rej; document.head.appendChild(s);
+  });
+  function mountGrammarTab() {
+    const nav = document.getElementById('nav');
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.v = 'grammar'; b.textContent = '📘 Ngữ pháp';
+    if (nav) {
+      nav.appendChild(b);
+      const hasRouter = typeof window.go === 'function' && (() => { try { return typeof V === 'object'; } catch { return false; } })();
+      if (hasRouter) { try { V.grammar = () => renderGrammar(); } catch {} b.addEventListener('click', () => window.go('grammar')); }
+      else b.addEventListener('click', () => { nav.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderGrammar(); });
+    } else {                                                   // trang không có menu: thêm cạnh nút tài khoản
+      b.className = 'lf-acc'; b.addEventListener('click', renderGrammar);
+      accBtn.parentNode.insertBefore(b, accBtn);
+    }
+    if (location.hash === '#grammar') setTimeout(() => b.click(), 300);
+  }
+  async function renderGrammar() {
+    const app = document.getElementById('app') || document.querySelector('main') || document.body;
+    window.scrollTo(0, 0);
+    app.innerHTML = '<div class="lfg"><p class="sub">Đang tải ngữ pháp…</p></div>';
+    try { await loadGrammar(); } catch { app.innerHTML = '<div class="lfg"><p class="sub">⚠️ Không tải được grammar/data.js</p></div>'; return; }
+    const D = gData[LANG]; let lv = 'all';
+    const done = () => { try { return JSON.parse(LS.getItem(GKEY)) || {}; } catch { return {}; } };
+    const id = (l, i) => `${LANG}:${l}:${i}`;
+    app.innerHTML = `<div class="lfg"><h1>📘 Ngữ pháp ${E(D.name)}</h1>
+      <p class="sub">Trọng tâm theo khung <b>${E(D.fw)}</b> — tick ✅ điểm đã nắm để nhận <b>+3 XP</b>.</p>
+      <div class="bar" id="lfgLv"></div>
+      <div class="tl"><input id="lfgQ" placeholder="🔎 Tìm mẫu câu, giải thích, ví dụ…"><span id="lfgC"></span><div class="pg"><i id="lfgP"></i></div></div>
+      <div id="lfgL" aria-live="polite"></div>
+      <p class="note">Tổng hợp theo khung ${E(D.fw)} phổ biến, mang tính tham khảo.</p></div>`;
+    const W = app.querySelector('.lfg');
+    function bar() {
+      const d = done();
+      W.querySelector('#lfgLv').innerHTML = `<button type="button" data-lv="all" class="${lv === 'all' ? 'on' : ''}">Tất cả</button>` +
+        D.levels.map(L => `<button type="button" data-lv="${E(L.lv)}" class="${lv === L.lv ? 'on' : ''}">${E(L.lv)} <small>${L.items.filter((_, i) => d[id(L.lv, i)]).length}/${L.items.length}</small></button>`).join('');
+    }
+    function list() {
+      const q = W.querySelector('#lfgQ').value.trim().toLowerCase(), d = done(); let h = '', tot = 0, ok = 0;
+      for (const L of D.levels) {
+        if (lv !== 'all' && L.lv !== lv) continue;
+        const rows = L.items.map((it, i) => ({it, k: id(L.lv, i)})).filter(({it}) => !q || it.join(' ').toLowerCase().includes(q));
+        if (!rows.length) continue;
+        h += `<div class="lh"><b>${E(L.lv)}</b>${E(L.t)}</div>`;
+        for (const {it, k} of rows) {
+          tot++; if (d[k]) ok++;
+          h += `<label class="g ${d[k] ? 'done' : ''}"><input type="checkbox" data-k="${E(k)}" ${d[k] ? 'checked' : ''}>
+            <div><div class="p">${E(it[0])}</div><div class="v">${E(it[1])}</div>
+            <div class="ex">${E(it[2])}<button type="button" data-say="${E(it[2])}" aria-label="Nghe">🔊</button><span>${E(it[3])}</span></div></div></label>`;
+        }
+      }
+      W.querySelector('#lfgL').innerHTML = h || '<p class="sub">Không tìm thấy mục nào.</p>';
+      W.querySelector('#lfgC').textContent = `${ok}/${tot} đã nắm`;
+      W.querySelector('#lfgP').style.width = tot ? (ok / tot * 100) + '%' : '0';
+    }
+    W.querySelector('#lfgLv').onclick = e => { const b = e.target.closest('[data-lv]'); if (b) { lv = b.dataset.lv; bar(); list(); } };
+    W.querySelector('#lfgQ').oninput = list;
+    W.querySelector('#lfgL').addEventListener('click', e => {
+      const s = e.target.closest('[data-say]'); if (!s) return; e.preventDefault();
+      if (!('speechSynthesis' in window)) return; speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(s.dataset.say); u.lang = VOICE[LANG]; u.rate = .9; speechSynthesis.speak(u);
+    });
+    W.querySelector('#lfgL').addEventListener('change', e => {
+      const k = e.target.dataset.k; if (!k) return; const d = done();
+      if (e.target.checked) d[k] = true; else delete d[k];
+      LS.setItem(GKEY, JSON.stringify(d)); bar(); list();
+    });
+    bar(); list();
+  }
+
+  /* ================= Chống spam phía client ================= */
+  const guard = {
+    get s() { try { return JSON.parse(LS.getItem('lf_acct_guard')) || {}; } catch { return {}; } },
+    save(o) { RAW_SET.call(LS, 'lf_acct_guard', JSON.stringify(o)); },
+    wait(kind) { const s = this.s[kind]; return s && s.until > Date.now() ? Math.ceil((s.until - Date.now()) / 1000) : 0; },
+    fail(kind) { const o = this.s; const s = o[kind] || {n: 0}; s.n++; if (s.n >= 3) s.until = Date.now() + Math.min(15000 * 2 ** (s.n - 3), 15 * 60000); o[kind] = s; this.save(o); },
+    lock(kind, ms) { const o = this.s; o[kind] = {n: 0, until: Date.now() + ms}; this.save(o); },
+    ok(kind) { const o = this.s; delete o[kind]; this.save(o); }
+  };
+  let formOpenedAt = 0, captchaToken = null, captchaId = null;
+  function botCheck(form) {
+    const hp = form.querySelector('.hp input');
+    if (hp && hp.value) { hp.value = ''; return 'Lỗi xác thực, bấm lại lần nữa.'; }   // honeypot
+    if (Date.now() - formOpenedAt < 1500) return 'Bạn thao tác hơi nhanh, thử lại nhé.';
+    if (CFG.TURNSTILE_SITEKEY && !captchaToken) return 'Hãy hoàn tất ô xác minh "Tôi không phải robot".';
+    return '';
+  }
+  function mountCaptcha(el) {
+    captchaToken = null; if (!CFG.TURNSTILE_SITEKEY || !el) return;
+    const go = () => { try { captchaId = window.turnstile.render(el, {sitekey: CFG.TURNSTILE_SITEKEY, theme: 'dark', callback: t => captchaToken = t, 'expired-callback': () => captchaToken = null}); } catch {} };
+    if (window.turnstile) return go();
+    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = go; document.head.appendChild(s);
+  }
+  const resetCaptcha = () => { captchaToken = null; try { window.turnstile && window.turnstile.reset(captchaId); } catch {} };
+
+  /* ================= Supabase ================= */
+  let sb = null, user = null, profile = null, myStat = null;
+  const ready = new Promise(res => {
+    if (!CFG.SUPABASE_URL || /YOUR-/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON)) { console.warn('[LingoForge] Chưa cấu hình assets/lf-config.js'); return res(false); }
+    const url = String(CFG.SUPABASE_URL).trim().replace(/\/(rest|auth)\/v1.*$/, '').replace(/\/+$/, '');   // tự bỏ /rest/v1/ nếu lỡ dán
+    const go = () => { sb = window.supabase.createClient(url, CFG.SUPABASE_ANON, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}}); res(true); };
+    if (window.supabase && window.supabase.createClient) return go();
+    const s = document.createElement('script'); s.src = CDN; s.onload = go; s.onerror = () => res(false); document.head.appendChild(s);
+  });
+  const errVi = e => {
+    const t = (e && (e.message || e.error_description)) || String(e);
+    if (/Invalid login/i.test(t)) return 'Sai email hoặc mật khẩu.';
+    if (/Email not confirmed/i.test(t)) return 'Email chưa được xác nhận — mở hộp thư để bấm link xác nhận.';
+    if (/already registered|already been registered/i.test(t)) return 'Email này đã có tài khoản.';
+    if (/rate limit|too many|429/i.test(t)) return 'Quá nhiều yêu cầu, thử lại sau ít phút.';
+    if (/RATE_LIMIT/.test(t)) return 'Thao tác quá nhanh, thử lại sau vài giây.';
+    if (/captcha/i.test(t)) return 'Xác minh CAPTCHA thất bại, thử lại.';
+    if (/Password should be/i.test(t)) return 'Mật khẩu quá yếu (tối thiểu 8 ký tự).';
+    if (/username_fmt/.test(t)) return 'Username chỉ gồm a-z, 0-9, _ (3–20 ký tự).';
+    if (/duplicate key.*username/.test(t)) return 'Username đã có người dùng.';
+    if (/invalid.*email|Unable to validate email/i.test(t)) return 'Email không hợp lệ.';
+    return t;
+  };
+
+  /* ================= Đồng bộ tiến độ ================= */
+  const snapshot = () => { const o = {}; for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (isSyncKey(k)) o[k] = LS.getItem(k); } return o; };
+  const pj = s => { try { return JSON.parse(s); } catch { return undefined; } };
+  function merge(local, cloud) {
+    const out = {...cloud};
+    for (const [k, lv] of Object.entries(local)) {
+      const cv = cloud[k];
+      if (cv == null) { out[k] = lv; continue; }
+      const L = pj(lv), C = pj(cv);
+      if (/srs$/.test(k) && L && C && typeof L === 'object' && typeof C === 'object') {
+        const m = {...C}; for (const [id, s] of Object.entries(L)) { const c = m[id]; if (!c || (s.b || 0) > (c.b || 0) || ((s.b || 0) === (c.b || 0) && (s.d || 0) > (c.d || 0))) m[id] = s; }
+        out[k] = JSON.stringify(m);
+      } else if (Array.isArray(L) && Array.isArray(C)) {
+        const seen = new Set(), m = []; for (const x of [...C, ...L]) { const j = JSON.stringify(x); if (!seen.has(j)) { seen.add(j); m.push(x); } }
+        out[k] = JSON.stringify(m);
+      } else if (k === GKEY && L && C) { out[k] = JSON.stringify({...C, ...L}); }
+      else out[k] = lv;
+    }
+    return out;
+  }
+  let dirty = false, pushTimer = null, lastPush = 0, pushing = false, suppress = false;
+  Storage.prototype.setItem = function (k, v) { RAW_SET.call(this, k, v); if (this === LS && !suppress && isSyncKey(k)) markDirty(); };
+  Storage.prototype.removeItem = function (k) { RAW_DEL.call(this, k); if (this === LS && !suppress && isSyncKey(k)) markDirty(); };
+  function markDirty() { dirty = true; if (!user) return; dot('busy'); clearTimeout(pushTimer); pushTimer = setTimeout(push, Math.max(4000, 15000 - (Date.now() - lastPush))); }
+  async function push(force) {
+    if (!user || pushing || (!dirty && !force)) return;
+    if (Date.now() - lastPush < 11000) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 11500 - (Date.now() - lastPush)); return; }
+    pushing = true; dirty = false; lastPush = Date.now();
+    const {data, error} = await sb.from('progress').upsert({user_id: user.id, data: snapshot()}).select('xp_en,xp_zh,xp_ja,xp_grammar,xp_total,updated_at').single();
+    pushing = false;
+    if (error) { dirty = true; dot('err'); if (/RATE_LIMIT/.test(error.message)) pushTimer = setTimeout(push, 12000); else console.warn('[LingoForge sync]', error); return; }
+    myStat = data; dot('ok'); paintBtn();
+  }
+    async function pull() {
+    const P = s => { try { return JSON.parse(s); } catch { return undefined; } };
+    const C = v => { const o = P(v); return o === undefined ? v : JSON.stringify(o, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((r, kk) => (r[kk] = x[kk], r), {}) : x); };
+    const SAME = (a, b) => { const ka = Object.keys(a); return ka.length === Object.keys(b).length && ka.every(k => k in b && (a[k] === b[k] || C(a[k]) === C(b[k]))); };
+    dot('busy');
+    const {data, error} = await sb.from('progress').select('*').eq('user_id', user.id).maybeSingle();
+    if (error) { dot('err'); console.warn('[LingoForge pull]', error); return; }
+    myStat = data;
+    const cloud = (data && data.data) || {}, local = snapshot(), owner = LS.getItem('lf_acct_uid');
+    let next;
+    if (owner && owner !== user.id) next = cloud;
+    else if (!Object.keys(cloud).length) next = local;
+    else next = merge(local, cloud);
+    RAW_SET.call(LS, 'lf_acct_uid', user.id);
+    const changed = !SAME(next, local);
+    if (changed) {
+      suppress = true;
+      for (const k of Object.keys(local)) if (!(k in next)) RAW_DEL.call(LS, k);
+      for (const [k, v] of Object.entries(next)) RAW_SET.call(LS, k, v);
+      suppress = false;
+    }
+    if (!SAME(next, cloud)) { dirty = true; await push(true); } else dot('ok');
+    const FLAG = 'lf_acct_loaded_' + user.id;            // lưu vĩnh viễn trên máy, không đồng bộ
+    const first = !LS.getItem(FLAG);
+    RAW_SET.call(LS, FLAG, '1');
+    if (changed && first) location.reload();             // chỉ 1 lần duy nhất / máy / tài khoản
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) push(); });
+
+  /* ================= Phiên ================= */
+  async function loadProfile() { const {data} = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle(); profile = data; }
+  function paintBtn() {
+    const t = document.getElementById('lfBtnT'); if (!t) return;
+    if (!user) { t.innerHTML = '👤 <span class="t">Đăng nhập</span>'; dot(''); return; }
+    const xp = (myStat && myStat.xp_total) || 0;
+    t.innerHTML = `${E(profile?.avatar || '🧑‍🚀')} <span class="t">${E(profile?.display_name || profile?.username || 'Phi hành gia')} · ${xp} XP</span>`;
+  }
+  ready.then(ok => {
+    if (!ok) { dot('err'); return; }
+    sb.auth.onAuthStateChange((ev, session) => {
+      setTimeout(async () => {                                  // tránh deadlock của supabase-js khi await trong callback
+        const was = user && user.id; user = session ? session.user : null;
+        if (user && was !== user.id) { await loadProfile(); paintBtn(); await pull(); paintBtn(); }
+        if (!user) { profile = null; myStat = null; paintBtn(); }
+        if (ev === 'PASSWORD_RECOVERY') open('pass');
+      }, 0);
+    });
+  });
+
+  /* ================= Màn hình ================= */
+  function tabs(list, cur) {
+    $('#lfTabs').innerHTML = list.map(([k, t]) => `<button type="button" data-tab="${k}" class="${k === cur ? 'on' : ''}">${t}</button>`).join('');
+    $('#lfTabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) render(b.dataset.tab); };
+  }
+  async function render(tab) {
+    msg(''); const ok = await ready;
+    if (!ok) { tabs([], ''); $('#lfBody').innerHTML = `<div class="card">⚠️ Chưa cấu hình Supabase. Mở <b>assets/lf-config.js</b> và điền Project URL + anon key.</div>`; return; }
+    if (!user) { tab = ['login', 'signup', 'forgot'].includes(tab) ? tab : 'login'; tabs([['login', 'Đăng nhập'], ['signup', 'Tạo tài khoản'], ['forgot', 'Quên mật khẩu']], tab); }
+    else { tab = ['me', 'profile', 'rank', 'pass'].includes(tab) ? tab : 'me'; tabs([['me', 'Tổng quan'], ['profile', 'Hồ sơ'], ['rank', '🏆 Xếp hạng'], ['pass', 'Mật khẩu']], tab); }
+    $('#lfTitle').textContent = user ? 'Trạm phi hành của bạn' : 'Gia nhập phi đội';
+    ({login, signup, forgot, me, profile: prof, rank, pass})[tab]();
+    formOpenedAt = Date.now();
+  }
+  const HP = '<div class="hp" aria-hidden="true"><input type="text" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore data-form-type="other" name="lf_trap_x9"></div>';
+  const CAP = () => CFG.TURNSTILE_SITEKEY ? '<div id="lfCap" style="margin-top:12px"></div>' : '';
+
+  function login() {
+    $('#lfBody').innerHTML = `<form id="f" novalidate>${HP}<label>Email</label><input type="email" name="email" required autocomplete="email">
+      <label>Mật khẩu</label><input type="password" name="pw" required autocomplete="current-password">${CAP()}
+      <button class="btn">🚀 Đăng nhập</button></form>`;
+    mountCaptcha($('#lfCap'));
+    $('#f').onsubmit = async e => {
+      e.preventDefault(); const f = e.target, w = guard.wait('login');
+      if (w) return msg(`Sai quá nhiều lần. Đợi ${w}s rồi thử lại.`, 'err');
+      const bad = botCheck(f); if (bad) return msg(bad, 'err');
+      f.querySelector('.btn').disabled = true; msg('Đang kết nối…');
+      const {error} = await sb.auth.signInWithPassword({email: f.email.value.trim(), password: f.pw.value, options: {captchaToken: captchaToken || undefined}});
+      f.querySelector('.btn').disabled = false; resetCaptcha();
+      if (error) { guard.fail('login'); await sleep(600); return msg(errVi(error), 'err'); }
+      guard.ok('login'); msg('Đăng nhập thành công! Đang đồng bộ tiến độ…', 'ok'); setTimeout(() => render('me'), 1200);
+    };
+  }
+  function signup() {
+    $('#lfBody').innerHTML = `<form id="f" novalidate>${HP}<div class="row"><div><label>Username</label><input name="u" required maxlength="20" placeholder="cookie_cao" autocomplete="username"><div class="hint" id="uh">a-z, 0-9, _ · 3–20 ký tự</div></div>
+      <div><label>Tên hiển thị</label><input name="dn" maxlength="40" placeholder="Hào"></div></div>
+      <label>Email</label><input type="email" name="email" required autocomplete="email">
+      <div class="row"><div><label>Mật khẩu</label><input type="password" name="pw" required autocomplete="new-password"></div>
+      <div><label>Nhập lại</label><input type="password" name="pw2" required autocomplete="new-password"></div></div>
+      <div class="hint">Tối thiểu 8 ký tự, có cả chữ và số.</div>${CAP()}
+      <button class="btn">✨ Tạo tài khoản</button></form>`;
+    mountCaptcha($('#lfCap'));
+    let t; $('#f').u.oninput = e => { const v = e.target.value = e.target.value.toLowerCase(); clearTimeout(t);
+      t = setTimeout(async () => { if (!/^[a-z0-9_]{3,20}$/.test(v)) return $('#uh').textContent = 'a-z, 0-9, _ · 3–20 ký tự';
+        const {data, error} = await sb.rpc('username_available', {u: v});
+        $('#uh').textContent = error ? '⚠️ Không kiểm tra được (xem Console)' : data ? '✅ Dùng được' : '❌ Đã có người dùng';
+        if (error) console.warn('[LingoForge username_available]', error); }, 600); };
+    $('#f').onsubmit = async e => {
+      e.preventDefault(); const f = e.target, w = guard.wait('signup');
+      if (w) return msg(`Vừa tạo tài khoản, đợi ${w}s nữa.`, 'err');
+      const bad = botCheck(f); if (bad) return msg(bad, 'err');
+      if (!/^[a-z0-9_]{3,20}$/.test(f.u.value)) return msg('Username chỉ gồm a-z, 0-9, _ (3–20 ký tự).', 'err');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) return msg('Email không hợp lệ.', 'err');
+      if (f.pw.value.length < 8 || !/(?=.*[A-Za-z])(?=.*\d)/.test(f.pw.value)) return msg('Mật khẩu ≥ 8 ký tự, có cả chữ và số.', 'err');
+      if (f.pw.value !== f.pw2.value) return msg('Mật khẩu nhập lại không khớp.', 'err');
+      f.querySelector('.btn').disabled = true; msg('Đang tạo…');
+      const {data: free, error: e1} = await sb.rpc('username_available', {u: f.u.value});
+      if (e1 || !free) { f.querySelector('.btn').disabled = false; return msg(e1 ? errVi(e1) : 'Username đã có người dùng.', 'err'); }
+      const {data, error} = await sb.auth.signUp({email: f.email.value.trim(), password: f.pw.value,
+        options: {data: {username: f.u.value, display_name: f.dn.value.trim() || f.u.value}, captchaToken: captchaToken || undefined, emailRedirectTo: location.href.split('#')[0]}});
+      f.querySelector('.btn').disabled = false; resetCaptcha();
+      if (error) { guard.fail('signup'); return msg(errVi(error), 'err'); }
+      guard.lock('signup', 60000);
+      msg(data.session ? 'Tạo tài khoản thành công!' : '📩 Đã gửi email xác nhận — bấm link trong email rồi quay lại đăng nhập.', 'ok');
+    };
+  }
+  function forgot() {
+    $('#lfBody').innerHTML = `<form id="f" novalidate>${HP}<label>Email đã đăng ký</label><input type="email" name="email" required>${CAP()}<button class="btn">📩 Gửi link đặt lại</button></form>`;
+    mountCaptcha($('#lfCap'));
+    $('#f').onsubmit = async e => {
+      e.preventDefault(); const f = e.target, w = guard.wait('reset');
+      if (w) return msg(`Đợi ${w}s trước khi gửi lại.`, 'err');
+      const bad = botCheck(f); if (bad) return msg(bad, 'err');
+      const {error} = await sb.auth.resetPasswordForEmail(f.email.value.trim(), {redirectTo: location.href.split('#')[0], captchaToken: captchaToken || undefined});
+      resetCaptcha(); guard.lock('reset', 90000);
+      msg(error ? errVi(error) : 'Nếu email tồn tại, link đặt lại đã được gửi.', error ? 'err' : 'ok');
+    };
+  }
+  function me() {
+    const s = myStat || {}, xp = s.xp_total || 0, next = RANKS.find(r => r[0] > xp);
+    $('#lfBody').innerHTML = `<div class="card" style="display:flex;gap:12px;align-items:center"><div style="font-size:42px">${E(profile?.avatar || '🧑‍🚀')}</div>
+      <div><b style="font-size:17px">${E(profile?.display_name || '')}</b> <span class="hint">@${E(profile?.username || '')}</span><br>${E(rankOf(xp))}
+      <div class="hint">${next ? `Còn ${next[0] - xp} XP để lên ${E(next[1])}` : 'Cấp bậc tối đa!'}</div></div></div>
+      <div class="card stat"><div><b>${s.xp_en || 0}</b>English</div><div><b>${s.xp_zh || 0}</b>中文</div><div><b>${s.xp_ja || 0}</b>日本語</div><div><b>${s.xp_grammar || 0}</b>Ngữ pháp</div></div>
+      ${profile?.goals?.length ? `<div class="card">🎯 ${profile.goals.map(E).join(' · ')}</div>` : ''}
+      <div class="card hint">XP = từ "Đã nhớ" ×10 + ⭐ đặt câu ×5 + điểm ngữ pháp ×3. Đồng bộ lần cuối: ${s.updated_at ? new Date(s.updated_at).toLocaleString('vi-VN') : '—'}</div>
+      <button class="btn" id="sync">🔄 Đồng bộ ngay</button><button class="btn ghost" id="out">Đăng xuất</button>`;
+    $('#sync').onclick = async () => { dirty = true; msg('Đang đồng bộ…'); await push(true); msg(dirty ? 'Chưa đồng bộ được (giới hạn 10s/lần), thử lại sau.' : 'Đã đồng bộ ✓', dirty ? 'err' : 'ok'); if (!dirty) me(); };
+    $('#out').onclick = async () => {
+      if (dirty) await push(true);
+      const wipe = confirm('Xoá tiến độ khỏi máy này sau khi đăng xuất? (Dữ liệu vẫn an toàn trên cloud)\nOK = xoá (máy dùng chung) · Cancel = giữ lại');
+      await sb.auth.signOut();
+      if (wipe) { suppress = true; Object.keys(snapshot()).forEach(k => RAW_DEL.call(LS, k)); RAW_DEL.call(LS, 'lf_acct_uid'); suppress = false; location.reload(); }
+      close();
+    };
+  }
+  function chipBox(name, preset, cur) {
+    const all = [...new Set([...preset, ...cur])];
+    return `<div class="chips" data-chips="${name}">${all.map(v => `<button type="button" class="chip ${cur.includes(v) ? 'on' : ''}">${E(v)}</button>`).join('')}</div>
+      <input placeholder="+ Thêm (Enter)" data-add="${name}" maxlength="24" style="margin-top:6px">`;
+  }
+  function prof() {
+    const p = profile || {};
+    $('#lfBody').innerHTML = `<form id="f" novalidate>${HP}<label>Avatar</label><div class="av">${AVATARS.map(a => `<button type="button" class="${a === p.avatar ? 'on' : ''}">${a}</button>`).join('')}</div>
+      <div class="row"><div><label>Tên hiển thị</label><input name="dn" maxlength="40" value="${E(p.display_name)}"></div>
+      <div><label>Username</label><input name="u" maxlength="20" value="${E(p.username)}"></div></div>
+      <div class="row"><div><label>Giới tính</label><select name="g">${Object.entries(GENDER).map(([k, v]) => `<option value="${k}" ${p.gender === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div><label>Năm sinh</label><input name="by" type="number" min="1920" max="2025" value="${E(p.birth_year || '')}"></div></div>
+      <label>Sở thích</label>${chipBox('hobbies', HOBBY_PRESET, p.hobbies || [])}
+      <label>🎯 Tag mục tiêu</label>${chipBox('goals', GOAL_PRESET, p.goals || [])}
+      <label>Bio <span id="bc"></span></label><textarea name="bio" maxlength="300">${E(p.bio)}</textarea>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="sr" style="width:auto" ${p.show_rank !== false ? 'checked' : ''}> Hiện tên tôi trên bảng xếp hạng</label>
+      <button class="btn">💾 Lưu hồ sơ</button></form>`;
+    const f = $('#f'), bc = () => $('#bc').textContent = `(${f.bio.value.length}/300)`; bc(); f.bio.oninput = bc;
+    f.querySelector('.av').onclick = e => { const b = e.target.closest('button'); if (!b) return; f.querySelectorAll('.av button').forEach(x => x.classList.toggle('on', x === b)); };
+    f.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { const box = c.parentNode; if (!c.classList.contains('on') && box.querySelectorAll('.chip.on').length >= 12) return msg('Tối đa 12 tag.', 'err'); c.classList.toggle('on'); } });
+    f.querySelectorAll('[data-add]').forEach(inp => inp.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return; e.preventDefault(); const v = inp.value.trim().slice(0, 24); if (!v) return;
+      const box = f.querySelector(`[data-chips="${inp.dataset.add}"]`); const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip on'; b.textContent = v; box.appendChild(b); inp.value = '';
+    }));
+    f.onsubmit = async e => {
+      e.preventDefault(); const bad = botCheck(f); if (bad) return msg(bad, 'err');
+      const u = f.u.value.toLowerCase().trim(); if (!/^[a-z0-9_]{3,20}$/.test(u)) return msg('Username chỉ gồm a-z, 0-9, _ (3–20 ký tự).', 'err');
+      const tags = n => [...f.querySelectorAll(`[data-chips="${n}"] .chip.on`)].map(x => x.textContent).slice(0, 12);
+      const row = {display_name: f.dn.value.trim().slice(0, 40), username: u, gender: f.g.value,
+        birth_year: f.by.value ? +f.by.value : null, hobbies: tags('hobbies'), goals: tags('goals'), bio: f.bio.value.slice(0, 300),
+        show_rank: f.sr.checked, avatar: (f.querySelector('.av .on') || {}).textContent || p.avatar};
+      f.querySelector('.btn').disabled = true;
+      const {data, error} = await sb.from('profiles').update(row).eq('id', user.id).select().single();
+      f.querySelector('.btn').disabled = false;
+      if (error) return msg(errVi(error), 'err');
+      profile = data; paintBtn(); msg('Đã lưu ✓', 'ok');
+    };
+  }
+  async function rank(lang) {
+    lang = lang || LANG || 'total';
+    const L = [['total', 'Tổng'], ['en', 'English'], ['zh', '中文'], ['ja', '日本語'], ['grammar', 'Ngữ pháp']];
+    $('#lfBody').innerHTML = `<div class="chips" id="lt">${L.map(([k, t]) => `<button type="button" class="chip ${k === lang ? 'on' : ''}" data-l="${k}">${t}</button>`).join('')}</div><ul class="lb" id="lb"><li>Đang tải…</li></ul>`;
+    $('#lt').onclick = e => { const b = e.target.closest('[data-l]'); if (b) rank(b.dataset.l); };
+    const {data, error} = await sb.rpc('get_leaderboard', {lang, lim: 50});
+    if (error) return msg(errVi(error), 'err');
+    const medal = p => p == 1 ? '🥇' : p == 2 ? '🥈' : p == 3 ? '🥉' : '#' + p;
+    $('#lb').innerHTML = (data || []).map(r => `<li class="${r.is_me ? 'me' : ''}"><span class="p">${medal(r.pos)}</span><span style="font-size:22px">${E(r.avatar)}</span>
+      <span class="n">${E(r.display_name || r.username)}${r.is_me ? ' (bạn)' : ''}<small>@${E(r.username)} · ${E(rankOf(r.xp))}${r.goals?.length ? ' · 🎯 ' + r.goals.slice(0, 3).map(E).join(', ') : ''}</small></span>
+      <span class="xp">${r.xp}</span></li>`).join('') || '<li>Chưa có ai trên bảng — hãy là người đầu tiên!</li>';
+  }
+  function pass() {
+    $('#lfBody').innerHTML = `<form id="f" novalidate><label>Mật khẩu mới</label><input type="password" name="pw" required autocomplete="new-password">
+      <label>Nhập lại</label><input type="password" name="pw2" required autocomplete="new-password"><button class="btn">🔐 Đổi mật khẩu</button></form>`;
+    $('#f').onsubmit = async e => {
+      e.preventDefault(); const f = e.target;
+      if (f.pw.value.length < 8) return msg('Tối thiểu 8 ký tự.', 'err');
+      if (f.pw.value !== f.pw2.value) return msg('Không khớp.', 'err');
+      const {error} = await sb.auth.updateUser({password: f.pw.value});
+      msg(error ? errVi(error) : 'Đã đổi mật khẩu ✓', error ? 'err' : 'ok');
+    };
+  }
+})();
 
 ````
 
@@ -1598,6 +2133,23 @@ nav{gap:clamp(10px,1.6vw,24px)!important}#nav button{white-space:nowrap}
 
 ````
 
+### assets\lf-config.js
+````js
+/* LingoForge · cấu hình Supabase
+   Lấy ở: Supabase Dashboard → Project Settings → API (hoặc Data API / API Keys)
+   - SUPABASE_URL : Project URL, dạng https://xxxxxxxx.supabase.co
+   - SUPABASE_ANON: anon / publishable key (KHÔNG dùng service_role!)
+   Anon key được phép public — dữ liệu đã được bảo vệ bằng RLS trong schema.sql.
+   - TURNSTILE_SITEKEY: (tuỳ chọn, khuyên dùng) site key Cloudflare Turnstile để chống bot.
+     Để trống '' nếu chưa bật CAPTCHA trong Supabase → Authentication → Attack Protection. */
+window.LF_CONFIG = {
+  SUPABASE_URL: 'https://ijdiqobpkvrfhsdvtvjt.supabase.co',
+  SUPABASE_ANON: 'sb_publishable_kVYJaBGCd7KknB_G5LhtAQ_ZebVA6Gw',
+  TURNSTILE_SITEKEY: ''
+};
+
+````
+
 ### assets\practice.js
 ````js
 /* =====================================================================
@@ -1903,11 +2455,314 @@ go('home');
 
 ````
 
+### grammar\data.js
+````js
+/* LingoForge · dữ liệu ngữ pháp trọng tâm — mỗi điểm: [mẫu, giải thích, ví dụ, dịch]
+   Tổng hợp theo khung tham chiếu phổ biến (CEFR / HSK 3.0 / JLPT); không phải danh sách chính thức. */
+window.LF_GRAMMAR = {
+en: { name: 'English', fw: 'CEFR', levels: [
+ { lv: 'A1', t: 'Sơ cấp – nền móng', items: [
+  ['to be: am / is / are', 'Giới thiệu, mô tả trạng thái, nghề nghiệp, vị trí.', 'She is a nurse. We are at home.', 'Cô ấy là y tá. Chúng tôi ở nhà.'],
+  ['Present Simple', 'Thói quen, sự thật. Ngôi 3 số ít thêm -s/-es; phủ định don\'t/doesn\'t.', 'He works in Hanoi. I don\'t drink coffee.', 'Anh ấy làm việc ở HN. Tôi không uống cà phê.'],
+  ['Present Continuous', 'Việc đang diễn ra lúc nói: am/is/are + V-ing.', 'I\'m reading now.', 'Bây giờ tôi đang đọc.'],
+  ['There is / There are', 'Có cái gì ở đâu.', 'There are two cats in the room.', 'Có hai con mèo trong phòng.'],
+  ['can / can\'t', 'Khả năng, xin phép.', 'Can you swim? – Yes, I can.', 'Bạn biết bơi không? – Có.'],
+  ['Danh từ số nhiều & a/an/the', 'a/an: lần đầu nhắc, không xác định; the: đã xác định.', 'I have a dog. The dog is black.', 'Tôi có một con chó. Con chó đó màu đen.'],
+  ['Đại từ & tính từ sở hữu', 'I/me/my/mine, he/him/his…', 'This is my book. It\'s mine.', 'Đây là sách của tôi.'],
+  ['Giới từ thời gian/nơi chốn', 'at 7 o\'clock, on Monday, in May · in/on/under/next to.', 'The keys are on the table.', 'Chìa khoá ở trên bàn.'],
+  ['Câu hỏi Wh-', 'What/Where/When/Who/Why/How + trợ động từ + S + V?', 'Where do you live?', 'Bạn sống ở đâu?'],
+  ['Past Simple (to be + có quy tắc)', 'was/were; V-ed cho quá khứ đã kết thúc.', 'I was tired. We watched a film.', 'Tôi đã mệt. Chúng tôi đã xem phim.'] ]},
+ { lv: 'A2', t: 'Sơ cấp – giao tiếp hằng ngày', items: [
+  ['Past Simple bất quy tắc', 'go→went, see→saw… Phủ định didn\'t + V.', 'She didn\'t come yesterday.', 'Hôm qua cô ấy không đến.'],
+  ['Past Continuous', 'Đang làm gì tại một thời điểm quá khứ; hay đi với when/while.', 'I was cooking when he called.', 'Tôi đang nấu thì anh ấy gọi.'],
+  ['Tương lai: will / be going to', 'will: quyết định tức thì, dự đoán; going to: dự định có sẵn.', 'I\'m going to visit Japan next year.', 'Năm sau tôi định đi Nhật.'],
+  ['Present Perfect (cơ bản)', 'have/has + V3: trải nghiệm, kết quả tới hiện tại; ever/never/just/already/yet.', 'Have you ever been to Seoul?', 'Bạn đã từng đến Seoul chưa?'],
+  ['So sánh hơn / nhất', '-er/-est, more/most; as … as.', 'This phone is cheaper than that one.', 'Điện thoại này rẻ hơn cái kia.'],
+  ['Động từ khuyết thiếu', 'must / have to / should / might.', 'You should sleep earlier.', 'Bạn nên ngủ sớm hơn.'],
+  ['Lượng từ', 'some/any, much/many, a lot of, a few/a little.', 'How much water do we have?', 'Mình còn bao nhiêu nước?'],
+  ['Trạng từ tần suất', 'always/usually/often/sometimes/never – đứng trước V thường, sau to be.', 'I usually walk to work.', 'Tôi thường đi bộ đi làm.'],
+  ['V-ing & to V', 'like/enjoy + V-ing; want/need/decide + to V.', 'I enjoy learning languages.', 'Tôi thích học ngoại ngữ.'],
+  ['Câu điều kiện loại 1', 'If + hiện tại, will + V: có thể xảy ra.', 'If it rains, we\'ll stay home.', 'Nếu mưa, ta ở nhà.'] ]},
+ { lv: 'B1', t: 'Trung cấp – tự lập', items: [
+  ['Present Perfect Continuous', 'have been + V-ing: kéo dài đến nay, nhấn quá trình.', 'I\'ve been studying for 3 hours.', 'Tôi đã học suốt 3 tiếng.'],
+  ['Past Perfect', 'had + V3: việc xảy ra trước một việc quá khứ khác.', 'The train had left when we arrived.', 'Tàu đã chạy khi chúng tôi đến.'],
+  ['Câu điều kiện loại 2', 'If + quá khứ, would + V: giả định trái hiện tại.', 'If I had more time, I would travel.', 'Nếu có thêm thời gian tôi sẽ đi du lịch.'],
+  ['Bị động (hiện tại/quá khứ)', 'be + V3; nhấn vào đối tượng chịu tác động.', 'The bridge was built in 1902.', 'Cây cầu được xây năm 1902.'],
+  ['Mệnh đề quan hệ', 'who/which/that/where/whose.', 'The man who lives next door is a doctor.', 'Người sống cạnh nhà là bác sĩ.'],
+  ['Câu tường thuật (cơ bản)', 'Lùi thì: said (that)…, told sb (that)…', 'She said she was busy.', 'Cô ấy nói cô ấy bận.'],
+  ['used to', 'Thói quen trong quá khứ, nay không còn.', 'I used to play football.', 'Tôi từng hay chơi bóng.'],
+  ['Modal suy đoán hiện tại', 'must / might / can\'t + V.', 'He must be tired.', 'Chắc anh ấy mệt rồi.'],
+  ['Phrasal verbs thông dụng', 'look after, give up, find out, turn on…', 'I gave up smoking.', 'Tôi đã bỏ thuốc.'],
+  ['Liên từ & từ nối', 'although, however, because of, so that, unless.', 'Although it was late, we kept working.', 'Dù muộn, chúng tôi vẫn làm.'] ]},
+ { lv: 'B2', t: 'Trung cao cấp – thành thạo (≈ IELTS 5.5–6.5)', items: [
+  ['Câu điều kiện loại 3 & hỗn hợp', 'If + had V3, would have V3; hỗn hợp quá khứ→hiện tại.', 'If I had studied, I would have passed.', 'Nếu đã học thì tôi đã đỗ.'],
+  ['wish / if only', 'Ước trái hiện tại (quá khứ đơn), trái quá khứ (had V3).', 'I wish I had listened to you.', 'Ước gì tôi đã nghe bạn.'],
+  ['Modal hoàn thành', 'should have / must have / might have / can\'t have + V3.', 'You should have told me.', 'Lẽ ra bạn nên nói tôi.'],
+  ['Bị động nâng cao', 'have sth done; It is said that… / He is said to…', 'I had my car repaired.', 'Tôi mang xe đi sửa.'],
+  ['Future Continuous / Perfect', 'will be V-ing; will have V3 (by + thời điểm).', 'By 2030 I will have graduated.', 'Đến 2030 tôi sẽ tốt nghiệp xong.'],
+  ['Mệnh đề quan hệ không xác định & rút gọn', 'Dấu phẩy + which/who; rút gọn bằng V-ing/V3.', 'Students living nearby walk to school.', 'SV sống gần đi bộ đến trường.'],
+  ['Tường thuật đầy đủ', 'Câu hỏi, mệnh lệnh; động từ: suggest, advise, deny, admit…', 'He denied taking the money.', 'Anh ta phủ nhận lấy tiền.'],
+  ['Danh động từ & nguyên mẫu đổi nghĩa', 'stop/remember/try/regret + V-ing vs to V.', 'Remember to lock the door.', 'Nhớ khoá cửa.'],
+  ['Từ nối học thuật', 'whereas, nevertheless, consequently, in spite of.', 'Prices rose; consequently, sales fell.', 'Giá tăng, do đó doanh số giảm.'],
+  ['Cấu trúc nhấn mạnh (cleft)', 'It is/was … that …; What … is …', 'What I need is more practice.', 'Thứ tôi cần là luyện thêm.'] ]},
+ { lv: 'C1', t: 'Cao cấp – hiệu quả (≈ IELTS 7–8)', items: [
+  ['Đảo ngữ', 'Never/Rarely/Not only/No sooner/Hardly + trợ động từ + S.', 'Not only did he win, but he also broke the record.', 'Anh ấy không chỉ thắng mà còn phá kỷ lục.'],
+  ['Điều kiện đảo ngữ', 'Should/Were/Had + S… thay cho If.', 'Had I known, I would have helped.', 'Nếu biết, tôi đã giúp.'],
+  ['Giả định (subjunctive)', 'suggest/insist/it is essential that + S + V nguyên mẫu.', 'It is vital that he be informed.', 'Điều cốt yếu là anh ấy phải được báo.'],
+  ['Danh từ hoá', 'Chuyển V/adj → N cho văn phong học thuật.', 'The reduction of emissions is urgent.', 'Việc giảm khí thải là cấp bách.'],
+  ['Mệnh đề phân từ', 'Having + V3…, V3…, V-ing… thay mệnh đề trạng ngữ.', 'Having finished the report, she left.', 'Làm xong báo cáo, cô ấy ra về.'],
+  ['Hedging (nói giảm, thận trọng)', 'tend to, appear to, it could be argued that, arguably.', 'This appears to be the main cause.', 'Đây có vẻ là nguyên nhân chính.'],
+  ['Collocation & cụm cố định', 'pose a threat, draw a conclusion, bear in mind.', 'Bear in mind that time is limited.', 'Hãy nhớ thời gian có hạn.'],
+  ['Mạo từ nâng cao', 'Danh từ trừu tượng, tổng quát vs cụ thể, zero article.', 'Education is a right.', 'Giáo dục là một quyền.'] ]},
+ { lv: 'C2', t: 'Thành thạo – gần bản ngữ', items: [
+  ['Đảo ngữ hiếm', 'So/Such…that, Only when/Little did…', 'Little did she know what awaited her.', 'Cô ấy chẳng hề biết điều gì đang chờ.'],
+  ['Ellipsis & substitution', 'Lược bỏ, thay bằng so/do/one để tránh lặp.', 'I hoped she would come, and she did.', 'Tôi mong cô ấy đến, và cô ấy đã đến.'],
+  ['Fronting & tách câu', 'Đưa thành phần lên đầu để nhấn mạnh/liên kết.', 'Strange as it may seem, it worked.', 'Kỳ lạ thay, nó hiệu quả.'],
+  ['Thức giả định cổ & cố định', 'Be that as it may, Come what may, Suffice it to say.', 'Come what may, we\'ll finish.', 'Dù thế nào ta cũng sẽ làm xong.'],
+  ['Sắc thái modal', 'needn\'t have vs didn\'t need to; would rather/sooner.', 'You needn\'t have bought it.', 'Lẽ ra bạn không cần mua.'],
+  ['Thành ngữ & register', 'Chuyển đổi trang trọng ↔ thân mật đúng ngữ cảnh.', 'It\'s not my cup of tea.', 'Không phải gu của tôi.'] ]} ]},
+
+zh: { name: '中文', fw: 'HSK', levels: [
+ { lv: 'HSK 1', t: 'Nhập môn', items: [
+  ['A 是 B', 'Câu phán đoán "là"; phủ định 不是.', '我是越南人。', 'Tôi là người Việt Nam.'],
+  ['…吗？', 'Câu hỏi có/không, thêm 吗 cuối câu.', '你是老师吗？', 'Bạn là giáo viên à?'],
+  ['不 / 没', '不: phủ định hiện tại/tương lai, ý muốn; 没: phủ định 有 và quá khứ.', '我不去。我没有钱。', 'Tôi không đi. Tôi không có tiền.'],
+  ['的 sở hữu', 'Danh từ/đại từ + 的 + danh từ.', '这是我的书。', 'Đây là sách của tôi.'],
+  ['Từ để hỏi', '什么、谁、哪儿、几、多少、怎么.', '你叫什么名字？', 'Bạn tên là gì?'],
+  ['Số + lượng từ + danh từ', '个、本、口… Bắt buộc có lượng từ.', '三本书', 'ba quyển sách'],
+  ['在 + nơi chốn', 'Ở đâu / làm gì ở đâu.', '我在家看书。', 'Tôi đọc sách ở nhà.'],
+  ['很 + tính từ', 'Câu vị ngữ tính từ, thường cần 很.', '今天很冷。', 'Hôm nay lạnh.'],
+  ['想 / 会 / 能', 'Muốn / biết (học được) / có thể.', '我会说汉语。', 'Tôi biết nói tiếng Trung.'],
+  ['了 (đã xảy ra)', 'Hoàn thành hành động.', '我买了一个苹果。', 'Tôi đã mua một quả táo.'] ]},
+ { lv: 'HSK 2', t: 'Sơ cấp', items: [
+  ['正在…呢', 'Đang làm gì.', '他正在睡觉呢。', 'Anh ấy đang ngủ.'],
+  ['过', 'Trải nghiệm đã từng.', '我去过北京。', 'Tôi từng đến Bắc Kinh.'],
+  ['比 so sánh', 'A 比 B + adj (+ mức độ).', '他比我高一点儿。', 'Anh ấy cao hơn tôi một chút.'],
+  ['要…了 / 快…了', 'Sắp xảy ra.', '快下雨了。', 'Sắp mưa rồi.'],
+  ['Bổ ngữ trình độ 得', 'V + 得 + đánh giá.', '你说得很好。', 'Bạn nói rất tốt.'],
+  ['因为…所以…', 'Vì… nên…', '因为下雨，所以我没去。', 'Vì mưa nên tôi không đi.'],
+  ['虽然…但是…', 'Tuy… nhưng…', '虽然很累，但是很开心。', 'Tuy mệt nhưng vui.'],
+  ['还是 / 或者', '还是: hỏi lựa chọn; 或者: liệt kê trong câu kể.', '你喝茶还是咖啡？', 'Bạn uống trà hay cà phê?'],
+  ['就 / 才', '就: sớm, nhanh; 才: muộn, chậm hơn dự kiến.', '他八点就来了。', 'Mới 8 giờ anh ấy đã đến.'],
+  ['Câu liên động', 'Chủ ngữ + V1 + V2 (mục đích).', '我去商店买东西。', 'Tôi đi cửa hàng mua đồ.'] ]},
+ { lv: 'HSK 3', t: 'Trung sơ cấp', items: [
+  ['把 câu', 'S + 把 + O + V + thành phần khác: xử lý đối tượng.', '我把作业做完了。', 'Tôi đã làm xong bài tập.'],
+  ['被 bị động', 'O + 被 (+ người) + V + thành phần khác.', '我的手机被偷了。', 'Điện thoại tôi bị trộm.'],
+  ['Bổ ngữ kết quả', 'V + 完/好/懂/到/见…', '我听懂了。', 'Tôi nghe hiểu rồi.'],
+  ['Bổ ngữ xu hướng', 'V + 来/去, 上来/下去/出来…', '他走进来了。', 'Anh ấy đi vào rồi.'],
+  ['Bổ ngữ khả năng', 'V + 得/不 + bổ ngữ.', '我看不懂。', 'Tôi đọc không hiểu.'],
+  ['越来越 / 越…越…', 'Ngày càng / càng… càng…', '天气越来越热。', 'Trời ngày càng nóng.'],
+  ['一边…一边…', 'Vừa… vừa…', '他一边吃饭一边看手机。', 'Anh ấy vừa ăn vừa xem điện thoại.'],
+  ['除了…以外', 'Ngoài… ra (还: bao gồm; 都: loại trừ).', '除了他以外，大家都来了。', 'Trừ anh ấy, mọi người đều đến.'],
+  ['如果…就…', 'Nếu… thì…', '如果有时间，我就去。', 'Nếu có thời gian tôi sẽ đi.'],
+  ['是…的', 'Nhấn mạnh thời gian/nơi/cách thức của việc đã xảy ra.', '我是坐飞机来的。', 'Tôi đến bằng máy bay.'] ]},
+ { lv: 'HSK 4', t: 'Trung cấp', items: [
+  ['不但…而且…', 'Không những… mà còn…', '她不但聪明，而且很努力。', 'Cô ấy không chỉ thông minh mà còn chăm chỉ.'],
+  ['即使…也…', 'Cho dù… cũng…', '即使下雨，我也去。', 'Dù mưa tôi vẫn đi.'],
+  ['只要…就… / 只有…才…', 'Chỉ cần… là… / Chỉ có… mới…', '只有努力才能成功。', 'Chỉ có nỗ lực mới thành công.'],
+  ['连…都/也…', 'Ngay cả… cũng…', '他连饭都没吃。', 'Anh ấy đến cơm cũng chưa ăn.'],
+  ['既然…就…', 'Đã… thì…', '既然来了，就多玩几天。', 'Đã đến thì chơi thêm vài hôm.'],
+  ['无论…都…', 'Bất kể… đều…', '无论多难，我都坚持。', 'Dù khó mấy tôi cũng kiên trì.'],
+  ['Câu hỏi phản vấn', '难道…吗？/ 不是…吗？', '难道你不知道吗？', 'Lẽ nào bạn không biết?'],
+  ['Bổ ngữ xu hướng nghĩa mở rộng', '起来 (bắt đầu/nhận xét), 下去 (tiếp tục), 出来 (nhận ra).', '看起来很好吃。', 'Trông có vẻ ngon.'],
+  ['…的话', 'Nếu… (khẩu ngữ).', '你忙的话，我们改天吧。', 'Nếu bạn bận thì để hôm khác.'],
+  ['再…也…', 'Dù… đến mấy cũng…', '再忙也要吃饭。', 'Bận mấy cũng phải ăn.'] ]},
+ { lv: 'HSK 5', t: 'Trung cao cấp', items: [
+  ['以…为…', 'Lấy… làm…', '以学生为中心。', 'Lấy học sinh làm trung tâm.'],
+  ['与其…不如…', 'Thà… còn hơn…', '与其等，不如自己去。', 'Thay vì chờ, tự đi còn hơn.'],
+  ['宁可…也不…', 'Thà… chứ không…', '我宁可走路，也不坐他的车。', 'Tôi thà đi bộ chứ không đi xe hắn.'],
+  ['否则 / 要不然', 'Nếu không thì…', '快走，否则要迟到了。', 'Đi nhanh, không thì muộn.'],
+  ['何况', 'Huống hồ…', '大人都搬不动，何况孩子。', 'Người lớn còn không khiêng nổi, huống chi trẻ con.'],
+  ['不管…都 / 尽管…还是…', 'Bất kể / Mặc dù…', '尽管很累，他还是加班了。', 'Dù rất mệt anh ấy vẫn tăng ca.'],
+  ['在…下 / 在…上', 'Dưới (sự…) / Về mặt…', '在老师的帮助下，我进步了。', 'Nhờ thầy giúp tôi đã tiến bộ.'],
+  ['Bổ ngữ động lượng/thời lượng', 'V + 了 + 一次/三个小时…', '我学了三年汉语。', 'Tôi học tiếng Trung 3 năm.'],
+  ['于是 / 从而', 'Thế là / Từ đó.', '他努力学习，从而通过了考试。', 'Cậu ấy chăm học, nhờ vậy đã đỗ.'],
+  ['Thành ngữ 4 chữ (成语) cơ bản', '一举两得、半途而废、自言自语…', '这是一举两得的办法。', 'Đây là cách một công đôi việc.'] ]},
+ { lv: 'HSK 6', t: 'Cao cấp', items: [
+  ['之所以…是因为…', 'Sở dĩ… là vì…', '之所以成功，是因为坚持。', 'Sở dĩ thành công là vì kiên trì.'],
+  ['固然…但…', 'Tuy hẳn là… nhưng…', '钱固然重要，但不是一切。', 'Tiền tất nhiên quan trọng nhưng không phải tất cả.'],
+  ['不至于', 'Chưa đến mức…', '他不至于这么做吧。', 'Anh ấy chắc không đến mức làm vậy.'],
+  ['与其说…不如说…', 'Nói là… chi bằng nói là…', '与其说是运气，不如说是实力。', 'Nói là may mắn, chẳng bằng nói là thực lực.'],
+  ['以免 / 免得', 'Để tránh…', '早点出发，以免堵车。', 'Đi sớm để tránh kẹt xe.'],
+  ['书面语: 之、其、乃、则', 'Hư từ văn viết trang trọng.', '其原因在于管理不善。', 'Nguyên nhân nằm ở quản lý kém.'],
+  ['Cấu trúc 动不动就 / 一…就…', 'Hơi tí là… / Hễ… là…', '他动不动就生气。', 'Hơi tí là anh ta nổi giận.'],
+  ['Thành ngữ & tục ngữ nâng cao', 'Dùng đúng sắc thái, văn cảnh trang trọng.', '这件事可谓一波三折。', 'Việc này có thể nói là lắm trắc trở.'] ]} ]},
+
+ja: { name: '日本語', fw: 'JLPT', levels: [
+ { lv: 'N5', t: 'Nhập môn', items: [
+  ['AはBです', 'A là B; phủ định ではありません.', 'わたしはベトナム人です。', 'Tôi là người Việt Nam.'],
+  ['Trợ từ を・に・で・へ・と', 'を: tân ngữ; に: thời điểm/đích; で: nơi hành động/phương tiện; へ: hướng; と: cùng.', 'バスで会社へ行きます。', 'Tôi đi đến công ty bằng xe buýt.'],
+  ['〜ます / 〜ません / 〜ました', 'Thể lịch sự hiện tại, phủ định, quá khứ.', '昨日、映画を見ました。', 'Hôm qua tôi đã xem phim.'],
+  ['Tính từ い / な', 'Chia phủ định, quá khứ: 高くない、静かじゃない.', 'この部屋は静かです。', 'Căn phòng này yên tĩnh.'],
+  ['あります / います', 'Có (vật / người, động vật).', '机の上に猫がいます。', 'Trên bàn có con mèo.'],
+  ['〜たい', 'Muốn làm gì.', '日本へ行きたいです。', 'Tôi muốn đi Nhật.'],
+  ['Thể て + ください / います', 'Nhờ vả; đang làm.', 'ちょっと待ってください。', 'Vui lòng đợi một chút.'],
+  ['〜てもいい / 〜てはいけない', 'Được phép / Không được.', 'ここで写真を撮ってもいいですか。', 'Chụp ảnh ở đây được không?'],
+  ['〜ましょう / 〜ませんか', 'Rủ rê, đề nghị.', '一緒に昼ご飯を食べませんか。', 'Cùng ăn trưa nhé?'],
+  ['〜から (lý do) / 〜が (nhưng)', 'Vì… / …nhưng…', '暑いですから、窓を開けます。', 'Vì nóng nên tôi mở cửa sổ.'] ]},
+ { lv: 'N4', t: 'Sơ cấp', items: [
+  ['Thể thông thường (普通形)', 'Dạng từ điển, ない, た, なかった.', '明日行かない？', 'Mai không đi à?'],
+  ['Thể khả năng', '〜られる / 〜える: có thể.', '漢字が読めます。', 'Tôi đọc được kanji.'],
+  ['Thể ý chí + と思う', '〜よう(と思う): định làm.', '来年、日本へ行こうと思います。', 'Năm sau tôi định đi Nhật.'],
+  ['Điều kiện 〜たら / 〜ば / 〜と / 〜なら', 'Nếu… (sắc thái khác nhau).', '春になると、花が咲きます。', 'Cứ đến xuân là hoa nở.'],
+  ['Bị động 〜られる', 'Bị/được ai làm gì.', '先生に褒められました。', 'Tôi được thầy khen.'],
+  ['Sai khiến 〜させる', 'Bắt/cho phép ai làm.', '子どもに野菜を食べさせます。', 'Bắt con ăn rau.'],
+  ['あげる / くれる / もらう', 'Cho – nhận (cả 〜てあげる…).', '友達が本を貸してくれました。', 'Bạn đã cho tôi mượn sách.'],
+  ['〜そうです', 'Trông có vẻ (様態) / Nghe nói (伝聞).', 'このケーキはおいしそうです。', 'Bánh này trông ngon.'],
+  ['〜ようにする / 〜ようになる', 'Cố gắng để… / Trở nên có thể…', '毎日運動するようにしています。', 'Tôi cố gắng tập thể dục mỗi ngày.'],
+  ['〜てしまう / 〜ておく', 'Lỡ… xong mất / Làm sẵn.', '宿題を忘れてしまいました。', 'Tôi lỡ quên bài tập.'] ]},
+ { lv: 'N3', t: 'Trung cấp', items: [
+  ['〜ようだ / 〜らしい / 〜みたい', 'Có vẻ như (suy đoán dựa trên căn cứ).', '彼は忙しいらしい。', 'Nghe chừng anh ấy bận.'],
+  ['〜ばかり', 'Chỉ toàn / Vừa mới (たばかり).', '日本に来たばかりです。', 'Tôi vừa mới đến Nhật.'],
+  ['〜ところ', 'Sắp / đang / vừa (る・ている・た ところ).', '今出かけるところです。', 'Tôi đang chuẩn bị ra ngoài.'],
+  ['〜わけ(だ/ではない/がない)', 'Thảo nào / Không hẳn / Không lý nào.', 'そんなわけがない。', 'Không đời nào có chuyện đó.'],
+  ['〜ことにする / 〜ことになる', 'Tự quyết định / Được quyết định.', '転職することにしました。', 'Tôi đã quyết định chuyển việc.'],
+  ['〜によって / 〜について / 〜に対して', 'Tuỳ theo, bởi / Về / Đối với.', '国によって習慣が違う。', 'Tuỳ nước mà phong tục khác nhau.'],
+  ['〜ても / 〜のに', 'Cho dù… / Vậy mà…', '勉強したのに、合格できなかった。', 'Đã học vậy mà không đỗ.'],
+  ['〜うちに', 'Trong khi còn… (tranh thủ).', '若いうちに旅行したい。', 'Muốn đi du lịch khi còn trẻ.'],
+  ['〜させられる (sai khiến bị động)', 'Bị bắt phải làm.', '上司に残業させられた。', 'Bị sếp bắt tăng ca.'],
+  ['Kính ngữ cơ bản', '尊敬語 (いらっしゃる…) / 謙譲語 (参る…).', '社長はもうお帰りになりました。', 'Giám đốc đã về rồi.'] ]},
+ { lv: 'N2', t: 'Trung cao cấp', items: [
+  ['〜わけにはいかない', 'Không thể (vì lý do đạo lý/xã hội).', '約束したから、行かないわけにはいかない。', 'Đã hứa nên không thể không đi.'],
+  ['〜ざるを得ない', 'Đành phải, buộc phải.', '中止せざるを得ない。', 'Buộc phải huỷ.'],
+  ['〜ものの', 'Tuy… nhưng.', '買ったものの、使っていない。', 'Mua rồi nhưng chưa dùng.'],
+  ['〜にしては / 〜わりに', 'So với… thì (trái kỳ vọng).', '初めてにしては上手だ。', 'Lần đầu mà vậy là giỏi.'],
+  ['〜からこそ', 'Chính vì…', '好きだからこそ、厳しくする。', 'Chính vì thương nên mới nghiêm.'],
+  ['〜に違いない / 〜に決まっている', 'Chắc chắn là…', '彼が犯人に違いない。', 'Hắn chắc chắn là thủ phạm.'],
+  ['〜次第', 'Ngay sau khi / Tuỳ vào.', '結果が分かり次第、連絡します。', 'Có kết quả tôi sẽ liên lạc ngay.'],
+  ['〜ことから / 〜上で', 'Từ việc… / Sau khi, trên phương diện.', '契約の上で問題はない。', 'Về mặt hợp đồng không vấn đề gì.'],
+  ['〜っぽい / 〜がち / 〜気味', 'Có vẻ, hay bị, hơi…', '最近、風邪気味です。', 'Dạo này tôi hơi cảm.'],
+  ['〜をきっかけに / 〜を通じて', 'Nhân dịp… / Thông qua…', '留学をきっかけに料理を始めた。', 'Nhân dịp du học tôi bắt đầu nấu ăn.'] ]},
+ { lv: 'N1', t: 'Cao cấp', items: [
+  ['〜んばかりに', 'Như thể sắp…', '泣かんばかりの顔', 'Gương mặt như sắp khóc.'],
+  ['〜をもって', 'Bằng / Kể từ (trang trọng).', '本日をもって退職いたします。', 'Tôi xin nghỉ việc kể từ hôm nay.'],
+  ['〜ならでは', 'Chỉ có ở…', '京都ならではの景色', 'Cảnh sắc chỉ Kyoto mới có.'],
+  ['〜ずにはおかない / 〜ずにはすまない', 'Nhất định sẽ… / Không thể không…', '謝らずにはすまない。', 'Không thể không xin lỗi.'],
+  ['〜とあって / 〜とあれば', 'Vì là… / Nếu là… thì.', '子どものためとあれば、何でもする。', 'Vì con thì làm gì cũng được.'],
+  ['〜いかんによらず', 'Bất kể…', '理由のいかんによらず、遅刻は認めない。', 'Bất kể lý do, không chấp nhận đi trễ.'],
+  ['〜きらいがある', 'Có khuynh hướng (xấu).', '彼は物事を大げさに言うきらいがある。', 'Anh ta hay phóng đại.'],
+  ['〜に足る / 〜に堪えない', 'Đáng để… / Không đáng (không chịu nổi).', '信頼に足る人物', 'Người đáng tin cậy.'] ]} ]}
+};
+
+````
+
+### grammar\index.html
+````html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LingoForge · Trạm ngữ pháp</title>
+<script>document.write('<link rel="stylesheet" href="../assets/cosmos.css?t='+Date.now()+'">')</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt,#e8ecff);min-height:100vh;padding:70px 16px 60px}
+.wrap{width:min(980px,100%);margin:0 auto}
+a.back{color:var(--mut,#9aa5d6);text-decoration:none;font-size:14px}
+h1{font-size:clamp(30px,5vw,48px);font-weight:900;margin:8px 0 4px}
+h1 i{font-style:normal;background:linear-gradient(90deg,#6ee7ff,#b39dff,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut,#9aa5d6);line-height:1.7;margin-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bar button{padding:8px 16px;border-radius:999px;border:1px solid #2f3b80;background:#0b1030cc;color:var(--mut,#9aa5d6);font-weight:800;cursor:pointer}
+.bar button.on{color:#0b1030;background:linear-gradient(90deg,#6ee7ff,#b39dff);border-color:transparent}
+.bar.lv button{font-size:13px;padding:6px 12px}
+.bar.lv button small{opacity:.8;font-weight:600}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+.tools input{flex:1;min-width:200px;padding:9px 12px;border-radius:12px;border:1px solid #2f3b80;background:#060a22;color:#e8ecff}
+.prog{height:8px;border-radius:99px;background:#1a2150;overflow:hidden;flex-basis:100%}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#6ee7ff,#ffd166);transition:width .4s}
+.lvhd{margin:18px 0 8px;font-size:15px;color:var(--mut,#9aa5d6)}.lvhd b{color:#ffd166;font-size:20px;margin-right:8px}
+.g{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;margin-bottom:10px;border-radius:16px;background:var(--card,#0b1030cc);border:1px solid #2f3b80aa;backdrop-filter:blur(8px)}
+.g.done{border-color:#4ade8088}
+.g input{width:20px;height:20px;margin-top:2px;accent-color:#4ade80;cursor:pointer}
+.g .p{font-weight:800;font-size:16px}.g .v{color:var(--mut,#9aa5d6);font-size:14px;margin:4px 0 6px;line-height:1.6}
+.g .ex{font-size:15px;line-height:1.6}.g .ex span{display:block;color:var(--mut,#9aa5d6);font-size:13px}
+.g .ex button{margin-left:6px;border:0;background:none;cursor:pointer;font-size:15px}
+.empty{color:var(--mut,#9aa5d6);padding:30px;text-align:center}
+.note{margin-top:30px;color:var(--mut,#9aa5d6);font-size:12px;line-height:1.8;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <a class="back" href="../index.html">← Về LingoForge</a>
+ <h1>📘 Trạm <i>ngữ pháp</i></h1>
+ <p class="sub">Ngữ pháp trọng tâm theo cấp độ — tick ✅ điểm đã nắm để nhận <b>+3 XP</b> (đồng bộ lên tài khoản nếu đã đăng nhập).</p>
+ <div class="bar" id="langs"></div>
+ <div class="bar lv" id="lvs"></div>
+ <div class="tools"><input id="q" placeholder="🔎 Tìm mẫu câu, giải thích, ví dụ…"><span id="cnt"></span><div class="prog"><i id="pg"></i></div></div>
+ <div id="list" aria-live="polite"></div>
+ <p class="note">Tổng hợp theo khung CEFR · HSK 3.0 · JLPT phổ biến, chỉ mang tính tham khảo — không phải danh sách chính thức của Cambridge/Hanban/Japan Foundation.</p>
+</div>
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.LF_GRAMMAR, KEY = 'lf_grammar';
+  const E = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const done = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const VOICE = {en: 'en-US', zh: 'zh-CN', ja: 'ja-JP'};
+  let lang = (location.hash.slice(1) in D) ? location.hash.slice(1) : 'en', lv = 'all';
+  const id = (l, lvl, i) => `${l}:${lvl}:${i}`;
+  function bars() {
+    document.getElementById('langs').innerHTML = Object.entries(D).map(([k, v]) => `<button type="button" data-lang="${k}" class="${k === lang ? 'on' : ''}">${E(v.name)} · ${v.fw}</button>`).join('');
+    const d = done();
+    document.getElementById('lvs').innerHTML = `<button type="button" data-lv="all" class="${lv === 'all' ? 'on' : ''}">Tất cả</button>` +
+      D[lang].levels.map(L => { const n = L.items.filter((_, i) => d[id(lang, L.lv, i)]).length;
+        return `<button type="button" data-lv="${E(L.lv)}" class="${lv === L.lv ? 'on' : ''}">${E(L.lv)} <small>${n}/${L.items.length}</small></button>`; }).join('');
+  }
+  function list() {
+    const q = document.getElementById('q').value.trim().toLowerCase(), d = done();
+    let html = '', tot = 0, ok = 0;
+    for (const L of D[lang].levels) {
+      if (lv !== 'all' && L.lv !== lv) continue;
+      const rows = L.items.map((it, i) => ({it, k: id(lang, L.lv, i)})).filter(({it}) => !q || it.join(' ').toLowerCase().includes(q));
+      if (!rows.length) continue;
+      html += `<div class="lvhd"><b>${E(L.lv)}</b>${E(L.t)}</div>`;
+      for (const {it, k} of rows) {
+        tot++; if (d[k]) ok++;
+        html += `<label class="g ${d[k] ? 'done' : ''}"><input type="checkbox" data-k="${E(k)}" ${d[k] ? 'checked' : ''}>
+          <div><div class="p">${E(it[0])}</div><div class="v">${E(it[1])}</div>
+          <div class="ex">${E(it[2])}<button type="button" data-say="${E(it[2])}" aria-label="Nghe">🔊</button><span>${E(it[3])}</span></div></div></label>`;
+      }
+    }
+    document.getElementById('list').innerHTML = html || '<div class="empty">Không tìm thấy mục nào.</div>';
+    document.getElementById('cnt').textContent = `${ok}/${tot} đã nắm`;
+    document.getElementById('pg').style.width = tot ? (ok / tot * 100) + '%' : '0';
+  }
+  document.getElementById('langs').onclick = e => { const b = e.target.closest('[data-lang]'); if (!b) return; lang = b.dataset.lang; lv = 'all'; history.replaceState(null, '', '#' + lang); bars(); list(); };
+  document.getElementById('lvs').onclick = e => { const b = e.target.closest('[data-lv]'); if (!b) return; lv = b.dataset.lv; bars(); list(); };
+  document.getElementById('q').oninput = list;
+  document.getElementById('list').addEventListener('click', e => {
+    const s = e.target.closest('[data-say]'); if (!s) return; e.preventDefault();
+    if (!('speechSynthesis' in window)) return; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(s.dataset.say); u.lang = VOICE[lang]; u.rate = .9; speechSynthesis.speak(u);
+  });
+  document.getElementById('list').addEventListener('change', e => {
+    const k = e.target.dataset.k; if (!k) return; const d = done();
+    if (e.target.checked) d[k] = true; else delete d[k];
+    localStorage.setItem(KEY, JSON.stringify(d)); bars(); list();
+  });
+  bars(); list();
+})();
+</script>
+<script>document.write('<script src="../assets/cosmos.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/deepspace.js?t='+Date.now()+'"><\/script>')</script>
+<!-- LF-ACCOUNT -->
+<script>document.write('<script src="../assets/lf-config.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/account.js?t='+Date.now()+'"><\/script>')</script>
+<!-- /LF-ACCOUNT -->
+</body>
+</html>
+
+````
+
 ### ja\kana.html
 ````html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JapanForge · かな Hiragana & Katakana</title>
@@ -2077,11 +2932,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 
 .hd{flex-wrap:wrap;row-gap:8px}#nav button,.hub,.jnav a{white-space:nowrap}.mut a{color:var(--acc)}.jnav{margin-left:10px}.jnav a{padding:6px 10px;color:var(--mut);text-decoration:none;font-weight:800;border-radius:999px}.jnav a.on{background:var(--acc);color:#10201c}
 </style>
-<link rel="stylesheet" href="../assets/cosmos.css">
+<script>document.write('<link rel="stylesheet" href="../assets/cosmos.css?t='+Date.now()+'">')</script>
 </head>
 <body>
 <div class="bgfx"><i></i><i></i><i></i></div><div class="vign"></div>
-<header><div class="hd">
+<header>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><div class="hd">
  <a class="hub" href="../index.html" title="Về LingoForge">← LingoForge</a><div class="brand"><b>Japan<i>Forge</i>.</b><small>かな · ひらがな + カタカナ · 220 chữ</small></div>
  <nav id="nav">
   <button data-v="home">Trang chủ</button><button data-v="path">Lộ trình</button>
@@ -2465,14 +3321,231 @@ V.hist=()=>{const avg=hist.length?(hist.reduce((a,b)=>a+b.sc,0)/hist.length).toF
 go('home');
 
 </script>
-<script src="../assets/cosmos.js"></script>
-<script src="../assets/deepspace.js"></script>
-<script src="../assets/heroes.js"></script>
-<script src="../assets/anime.js"></script>
-<script src="../assets/director.js"></script>
-<script src="../assets/practice.js"></script>
+<script>document.write('<script src="../assets/cosmos.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/deepspace.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/heroes.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/anime.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/director.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/practice.js?t='+Date.now()+'"><\/script>')</script>
+<!-- LF-ACCOUNT -->
+<script>document.write('<script src="../assets/lf-config.js?t='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../assets/account.js?t='+Date.now()+'"><\/script>')</script>
+<!-- /LF-ACCOUNT -->
 </body>
 </html>
+
+````
+
+### supabase\schema.sql
+````sql
+-- =====================================================================
+-- LingoForge · Supabase schema (tài khoản, hồ sơ, tiến độ, bảng xếp hạng)
+-- Chạy 1 lần: Supabase Dashboard → SQL Editor → New query → dán → Run.
+-- Chạy lại an toàn (idempotent).
+-- =====================================================================
+
+-- ---------- 1. HỒ SƠ ----------
+create table if not exists public.profiles (
+  id           uuid primary key references auth.users(id) on delete cascade,
+  username     text unique not null,
+  display_name text,
+  avatar       text default '🧑‍🚀',
+  gender       text default 'hidden',
+  birth_year   int,
+  hobbies      text[] default '{}',
+  goals        text[] default '{}',
+  bio          text default '',
+  show_rank    boolean default true,
+  created_at   timestamptz default now(),
+  updated_at   timestamptz default now(),
+  constraint username_fmt  check (username ~ '^[a-z0-9_]{3,20}$'),
+  constraint display_len   check (char_length(coalesce(display_name,'')) <= 40),
+  constraint avatar_len    check (char_length(coalesce(avatar,'')) <= 16),
+  constraint gender_val    check (gender in ('male','female','other','hidden')),
+  constraint birth_ok      check (birth_year is null or birth_year between 1920 and 2025),
+  constraint bio_len       check (char_length(coalesce(bio,'')) <= 300),
+  constraint hobbies_cnt   check (coalesce(array_length(hobbies,1),0) <= 12),
+  constraint goals_cnt     check (coalesce(array_length(goals,1),0) <= 12)
+);
+
+-- ---------- 2. TIẾN ĐỘ (toàn bộ localStorage của app, dạng {key: "chuỗi JSON"}) ----------
+create table if not exists public.progress (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  data       jsonb not null default '{}'::jsonb,
+  xp_en      int default 0,
+  xp_zh      int default 0,
+  xp_ja      int default 0,
+  xp_grammar int default 0,
+  xp_total   int default 0,
+  updated_at timestamptz default now()
+);
+
+-- ---------- 3. RLS: mỗi người chỉ đọc/sửa của mình ----------
+alter table public.profiles enable row level security;
+alter table public.progress enable row level security;
+
+drop policy if exists p_profiles_sel on public.profiles;
+drop policy if exists p_profiles_upd on public.profiles;
+drop policy if exists p_progress_sel on public.progress;
+drop policy if exists p_progress_ins on public.progress;
+drop policy if exists p_progress_upd on public.progress;
+
+create policy p_profiles_sel on public.profiles for select using (auth.uid() = id);
+create policy p_profiles_upd on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
+create policy p_progress_sel on public.progress for select using (auth.uid() = user_id);
+create policy p_progress_ins on public.progress for insert with check (auth.uid() = user_id);
+create policy p_progress_upd on public.progress for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- Không có policy DELETE / INSERT profiles → client không xoá được, profile chỉ tạo qua trigger.
+
+-- ---------- 4. Tự tạo profile khi đăng ký ----------
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare u text;
+begin
+  u := lower(coalesce(new.raw_user_meta_data->>'username', ''));
+  if u !~ '^[a-z0-9_]{3,20}$' or exists(select 1 from profiles where username = u) then
+    u := 'pilot_' || substr(replace(new.id::text,'-',''),1,8);
+  end if;
+  insert into profiles(id, username, display_name)
+  values (new.id, u, left(coalesce(new.raw_user_meta_data->>'display_name', u), 40));
+  insert into progress(user_id) values (new.id) on conflict do nothing;
+  return new;
+end $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+for each row execute function public.handle_new_user();
+
+-- ---------- 5. Chống spam ghi: throttle + giới hạn kích thước + tự tính XP ----------
+create or replace function public.lf_try_json(t text) returns jsonb
+language plpgsql immutable as $$
+begin return t::jsonb; exception when others then return null; end $$;
+
+create or replace function public.lf_calc_xp(d jsonb, out en int, out zh int, out ja int, out gr int)
+language plpgsql immutable as $$
+declare k text; v jsonb; n int; s int;
+begin
+  en := 0; zh := 0; ja := 0; gr := 0;
+  for k, v in select key, lf_try_json(value #>> '{}') from jsonb_each(d) loop
+    continue when v is null;
+    n := 0; s := 0;
+    if k like '%srs' and jsonb_typeof(v) = 'object' then          -- từ "đã nhớ" (b>=2) = 10 XP
+      select count(*) into n from jsonb_each(v) e
+       where jsonb_typeof(e.value) = 'object' and coalesce((e.value->>'b')::numeric,0) >= 2;
+      n := n * 10;
+    elsif k like '%wlog' and jsonb_typeof(v) = 'array' then       -- mỗi ⭐ đặt câu = 5 XP
+      select coalesce(sum(least(coalesce((e->>'s')::numeric,0),3)),0)::int * 5 into s
+        from jsonb_array_elements(v) e where jsonb_typeof(e) = 'object';
+      n := s;
+    elsif k = 'lf_grammar' and jsonb_typeof(v) = 'object' then    -- mỗi điểm ngữ pháp = 3 XP
+      select count(*) * 3 into n from jsonb_each(v) e where e.value::text = 'true';
+      gr := gr + n; continue;
+    else continue;
+    end if;
+    if k like 'vf\_%' then en := en + n;
+    elsif k like 'j%' then ja := ja + n;
+    else zh := zh + n;
+    end if;
+  end loop;
+end $$;
+
+create or replace function public.progress_guard() returns trigger
+language plpgsql as $$
+declare x record;
+begin
+  if tg_op = 'UPDATE' and old.updated_at > now() - interval '10 seconds' then
+    raise exception 'RATE_LIMIT: chờ 10 giây giữa 2 lần đồng bộ';
+  end if;
+  if pg_column_size(new.data) > 3000000 then
+    raise exception 'TOO_LARGE: dữ liệu tiến độ vượt 3 MB';
+  end if;
+  select * into x from lf_calc_xp(new.data);
+  new.xp_en := x.en; new.xp_zh := x.zh; new.xp_ja := x.ja; new.xp_grammar := x.gr;
+  new.xp_total := x.en + x.zh + x.ja + x.gr;
+  new.updated_at := now();
+  return new;
+end $$;
+
+drop trigger if exists trg_progress_guard on public.progress;
+create trigger trg_progress_guard before insert or update on public.progress
+for each row execute function public.progress_guard();
+
+create or replace function public.profile_guard() returns trigger
+language plpgsql as $$
+begin
+  if old.updated_at > now() - interval '3 seconds' then
+    raise exception 'RATE_LIMIT: thao tác quá nhanh';
+  end if;
+  new.id := old.id; new.created_at := old.created_at;   -- không cho sửa
+  new.username := lower(new.username);
+  new.updated_at := now();
+  return new;
+end $$;
+
+drop trigger if exists trg_profile_guard on public.profiles;
+create trigger trg_profile_guard before update on public.profiles
+for each row execute function public.profile_guard();
+
+-- ---------- 6. BẢNG XẾP HẠNG (chỉ lộ thông tin công khai) ----------
+create or replace function public.get_leaderboard(lang text default 'total', lim int default 50)
+returns table(pos bigint, username text, display_name text, avatar text, goals text[], xp int, is_me boolean)
+language sql stable security definer set search_path = public as $$
+  with s as (
+    select p.username, p.display_name, p.avatar, p.goals, p.id,
+           case lang when 'en' then g.xp_en when 'zh' then g.xp_zh
+                     when 'ja' then g.xp_ja when 'grammar' then g.xp_grammar
+                     else g.xp_total end as xp
+      from profiles p join progress g on g.user_id = p.id
+     where p.show_rank
+  ), r as (select *, rank() over (order by xp desc) as pos from s)
+  select pos, username, display_name, avatar, goals, xp, id = auth.uid()
+    from r where pos <= least(greatest(lim,1),100) or id = auth.uid()
+   order by pos, username;
+$$;
+
+-- Kiểm tra username trống khi đăng ký (không lộ dữ liệu khác)
+create or replace function public.username_available(u text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select lower(u) ~ '^[a-z0-9_]{3,20}$' and not exists(select 1 from profiles where username = lower(u));
+$$;
+
+revoke all on function public.get_leaderboard(text,int) from public;
+revoke all on function public.username_available(text) from public;
+grant execute on function public.get_leaderboard(text,int) to anon, authenticated;
+grant execute on function public.username_available(text) to anon, authenticated;
+
+````
+
+### tools\apply_account.py
+````py
+"""Gắn module Tài khoản/Đồng bộ/Xếp hạng (assets/account.js) + nút Ngữ pháp vào mọi trang LingoForge.
+Chạy tại gốc repo:  python tools/apply_account.py
+Idempotent (chạy lại không nhân đôi), tạo .bak trước khi sửa. Không đụng logic cũ của trang."""
+import pathlib, re, shutil
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PAGES = {"index.html": "", "en/index.html": "../", "zh/index.html": "../",
+         "ja/index.html": "../", "ja/kanji.html": "../", "ja/kana.html": "../"}
+OLD = re.compile(r"\n?<!-- LF-ACCOUNT -->.*?<!-- /LF-ACCOUNT -->", re.S)
+ok = 0
+for rel, up in PAGES.items():
+    f = ROOT / rel
+    if not f.exists():
+        print(f"[THIẾU] {rel}"); continue
+    s0 = f.read_text(encoding="utf-8")
+    block = (f'\n<!-- LF-ACCOUNT -->\n<script src="{up}assets/lf-config.js"></script>\n'
+             f'<script src="{up}assets/account.js"></script>\n<!-- /LF-ACCOUNT -->\n')
+    s = OLD.sub("", s0)
+    j = s.rfind("</body>")
+    if j < 0:
+        print(f"[LỖI] {rel}: thiếu </body>"); continue
+    s = s[:j].rstrip("\n") + block + s[j:]
+    if s != s0:
+        shutil.copyfile(f, f.with_suffix(f.suffix + ".bak"))
+        f.write_text(s, encoding="utf-8"); print(f"[OK] {rel}")
+    else:
+        print(f"[đã có] {rel}")
+    ok += 1
+print(f"Xong {ok}/{len(PAGES)} trang.")
 
 ````
 
